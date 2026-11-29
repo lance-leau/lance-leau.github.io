@@ -8,9 +8,9 @@ URL: https://lance-leau.github.io/en/
 
 # Lancelot DoucetGraphics Programmer
 
-Real-time rendering, GPU, imaging. EPITA, IMAGE major, 2027. Previously at Dassault Systèmes and Institut Langevin (CNRS).
+Real-time rendering, 3D simulation and GPU computing. Engineering student at EPITA, IMAGE major, class of 2027. Previously at Dassault Systèmes and Institut Langevin (CNRS).
 
-Available for a six-month engineering internship in 2027.
+Available for a six-month engineering internship starting February 2027.
 
 [Video: Clips: real-time fur, PBR renderer, augmented reality at Dassault Systèmes, Doppler holography at CNRS, particle fire, SDF ray marching.](https://lance-leau.github.io/media/reel.mp4)
 
@@ -22,7 +22,7 @@ Available for a six-month engineering internship in 2027.
 
 Deferred PBR renderer with image-based lighting in OpenGL 4.5. Three times faster than forward shading with 1,024 lights.](https://lance-leau.github.io/en/projects/deferred-pbr-engine/)
 
-[[Video: Real-time shell-textured fur on the Stanford bunny: 64 instanced layers, strand physics in a compute shader and silhouette fins in a geometry shader.](https://lance-leau.github.io/media/fur/openglapin-thumb.mp4)
+[[Video: Real-time shell-textured fur on the Stanford bunny: 64 instanced layers, strand physics in a compute shader and silhouette fins in a geometry shader.](https://lance-leau.github.io/media/fur/wind-thumb.mp4)
 
 ### Real-time fur
 
@@ -34,7 +34,7 @@ Shell texturing on the Stanford bunny, 34,835 strands simulated in a compute sha
 
 ### Dassault Systèmes: CAD in augmented reality
 
-End-of-studies internship in Munich. Inspecting CAD models in augmented reality, from the phone’s browser.](https://lance-leau.github.io/en/projects/handheld-ar-cad/)
+Industrial R&D project: inspecting CAD models in augmented reality, from the phone’s browser.](https://lance-leau.github.io/en/projects/handheld-ar-cad/)
 
 [[Video: R&D internship at Institut Langevin on EyeFlow, the platform that quantifies retinal blood flow from laser Doppler holography: non-rigid registration, flow analysis, and a processing step cut from 90 to 8 seconds.](https://lance-leau.github.io/media/cnrs/vessels-thumb.mp4)
 
@@ -78,11 +78,11 @@ IMAGE major, EPITA, 3D engine course (OM3D), 2026
 
 [Video: A 360° turntable of the DamagedHelmet model rendered in real time by the engine, lit by an HDR environment map and two rim lights.](https://lance-leau.github.io/media/om3d/turntable.mp4)
 
-## The problem
+## Context
 
 Render physically plausible materials (metalness, roughness, HDR environment light) in real time, and keep the cost under control when the scene holds hundreds of dynamic lights. The project builds on OM3D, the course’s teaching framework (window, glTF loading, OpenGL abstractions).
 
-## My contributions
+## What I did
 
 - Deferred pipeline: shadow map, Z-prepass, G-buffer, lighting pass, ACES tone mapping.
 - Cook-Torrance PBR shading (GGX distribution, Smith masking, Schlick Fresnel) on glTF metal/roughness materials.
@@ -203,7 +203,7 @@ _64 shells_
 
 **GPU time per pass, 1920×1080 (ms)**
 
-| Shells | Shells | Physics | Fins |
+| Shell count | Shell rendering | Physics | Fins |
 | --- | --- | --- | --- |
 | 16 | 2.42 | 0.12 | 0.27 |
 | 64 | 8.08 | 0.10 | 0.24 |
@@ -223,7 +223,7 @@ URL: https://lance-leau.github.io/en/projects/handheld-ar-cad/
 
 # Dassault Systèmes: CAD in augmented reality
 
-Dassault Systèmes, Munich, end-of-studies internship (PFEE), February 2026 to January 2027, international team, in English
+End-of-studies industrial project (PFEE) with Dassault Systèmes, February 2026 to January 2027, team of five engineering students, in English
 
 [Video: Exploded view of a car placed on a wooden floor in augmented reality.](https://lance-leau.github.io/media/pfee/exploded.mp4)
 
@@ -231,27 +231,26 @@ Dassault Systèmes, Munich, end-of-studies internship (PFEE), February 2026 to J
 
 [Video: The AR ruler laid along a real tape measure reads 50.0 cm.](https://lance-leau.github.io/media/pfee/tape.mp4)
 
-## The problem
+## Context
 
 CAD models are usually handled with a mouse, on a large screen, through a part tree. The brief: inspect one on a smartphone, in the real room, by touch (select, hide, explode, measure), with no app to install and without the tree. Weekly reviews with Dassault Systèmes and regular user tests.
 
-## My contributions
+## What I did
 
-- A mobile app for real-time visualisation and manipulation of complex CAD models in augmented reality (WebXR, Three.js).
-- Hierarchical part selection, multi-touch interaction and real-time 3D manipulation of assemblies.
-- Development in a globally distributed engineering team, in English, with Git.
+- The measuring tool, modelled on Apple Measure: a ruler with a centre crosshair, in centimetres, updated live and fixed in the room. Checked against a tape measure.
+- Shadows cast by a directional light onto the real floor, following the exploded view and hidden parts.
+- Gestures: a precedence arbiter between competing gestures, scene rotation around the model centre, recentering.
+- The hierarchy slider that sets how coarse part selection is, and a UI that rotates with the phone.
 
 ## Results
 
-- **1 pixel** read back per selection, whatever the model size (no perceptible latency on 245,600 triangles)
 - **50.0 cm** measured in AR for 50 cm on a tape measure
 
+### With the team
+
 - Part selection by *GPU picking*: each part rendered with an id colour into a 1×1-pixel off-screen target, one pixel read back, no ray-triangle test on the CPU. Replaces Three.js raycasting, whose latency was noticeable on a 245,600-triangle model.
-- Shadows cast on the real floor (transparent proxy plane composited over the camera feed), compatible with the exploded view and hidden parts.
 - Scaling through the camera rig instead of the mesh: no distortion, the model stays anchored.
 - Gestures redesigned after user tests: joystick and two modes dropped for two-finger gestures and a state that follows the selection.
-
-List above: team work.
 
 ## Technical details
 
@@ -279,11 +278,11 @@ Institut Langevin (CNRS / ESPCI Paris), with the Quinze-Vingts Eye Hospital, fiv
 
 [Video: Map of arteries (red) and veins (blue) around the optic nerve, with blood velocity distributions pulsing with the heartbeat.](https://lance-leau.github.io/media/cnrs/velocity.mp4)
 
-## The problem
+## Context
 
 Laser Doppler holography films the retina at very high frame rates and measures blood flow inside the vessels, in a clinical setting (Quinze-Vingts Eye Hospital). EyeFlow turns that raw data into quantitative measurements: velocities, volume rate, arterial and venous pulsatility. The analyses had to become more robust and faster, on retinal videos that move.
 
-## My contributions
+## What I did
 
 - **Non-rigid** image registration to stabilise retinal videos, developed then integrated into the EyeFlow pipeline.
 - Flow analysis: contributions to harmonic and Womersley-based analysis and to displacement-field analysis; analysis tooling for raw sensor data (FFT, HDF5 files).
@@ -307,7 +306,7 @@ _Retinal flow, Doppler holography_
 
 _Blood volume rate per segment_
 
-TechnologiesMATLAB, Traitement d’image, FFT, HDF5
+TechnologiesMATLAB, Image registration, FFT, HDF5
 
 CodePrivate code
 
@@ -333,11 +332,11 @@ Frames per second · 320×240 · GTX 1650
 
 14.8×
 
-## The problem
+## Context
 
 Detect moving objects over a static background in a GStreamer video stream, in real time. The algorithm is given (reservoir-sampling background model, morphology, hysteresis thresholding); the challenge is porting it to the GPU and optimising it from measurements.
 
-## My contributions
+## What I did
 
 - Profiling with Nsight Systems and Nsight Compute: one kernel holds 66.5% of GPU time and is memory-bound (3.4% compute vs 58% memory throughput).
 - Bottleneck analysis that drove the team’s optimisations (AoS to SoA for coalesced access, work per thread), and participation in them.
@@ -403,11 +402,11 @@ Introduction to image synthesis, EPITA, pair project with Thomas Scheepers
 
 [Video: A sphere slides over a sculpted cube and melts into it through the smooth union while the camera orbits.](https://lance-leau.github.io/media/raymarch/anim.mp4)
 
-## The problem
+## Context
 
 Sculpt 3D shapes without a mesh: every object is a signed distance function (SDF), combined with the others through boolean operations or a smooth union, and the scene can be edited while it renders. All on the CPU, in real time, when the first prototype ran at 7 frames per second.
 
-## My contributions
+## What I did
 
 - Ray marcher and modelling tool in C++17, built as a pair: six primitives, CSG, hand-derived cubic smooth union, triplanar textures, live preview, scene import/export.
 - Optimisations: OpenMP on the pixel loop, early ray termination, adaptive anti-aliasing (only edges are supersampled).
@@ -460,11 +459,11 @@ EPITA, pair project with Thomas Scheepers
 
 [Video: A night campfire under a tripod, flames and sparks, the floor lit in orange.](https://lance-leau.github.io/media/fire/fire.mp4)
 
-## The problem
+## Context
 
 Render a believable fire in real time with particles: flames, smoke, embers and sparks, each with its own behaviour, lighting the scene around them.
 
-## My contributions
+## What I did
 
 - Four particle systems (flames, smoke, embers, sparks) simulated on the CPU: origin, velocity, lifetime, age; position and age streamed to the GPU in a VBO.
 - Draw order and blending: opaque scene first, then alpha-blended smoke and additive fire with depth writes off.
@@ -493,11 +492,11 @@ EPITA, pair project with Thomas Scheepers
 
 ![A seaside street panorama stitched from several photos](https://lance-leau.github.io/media/panorama/result-1251.jpg)
 
-## The problem
+## Context
 
 Stitch N overlapping photos into one coherent panorama automatically, without manual input and without distortion piling up from one image to the next.
 
-## My contributions
+## What I did
 
 - Pipeline: SIFT detection, hand-written matching (Lowe ratio
 - Central reference image: homographies go from the centre outwards to limit distortion.
@@ -524,11 +523,11 @@ Code[github.com/lance-leau/panorama-stitching](https://github.com/lance-leau/pan
 
 URL: https://lance-leau.github.io/
 
-# Lancelot DoucetProgrammeur graphique
+# Lancelot DoucetInformatique graphique & imagerie
 
-Rendu temps réel, GPU, imagerie. EPITA, majeure IMAGE, 2027. Passé par Dassault Systèmes et l’Institut Langevin (CNRS).
+Rendu temps réel, simulation 3D et calcul GPU. Élève ingénieur à l’EPITA, majeure IMAGE, promotion 2027. Passé par Dassault Systèmes et l’Institut Langevin (CNRS).
 
-Disponible pour un stage ingénieur de six mois en 2027.
+Disponible pour un stage ingénieur de six mois à partir de février 2027.
 
 [Video: Extraits : fourrure temps réel, moteur PBR, réalité augmentée chez Dassault Systèmes, holographie Doppler au CNRS, feu de particules, ray marching SDF.](https://lance-leau.github.io/media/reel.mp4)
 
@@ -540,7 +539,7 @@ Disponible pour un stage ingénieur de six mois en 2027.
 
 Rendu différé, PBR et éclairage par l’environnement en OpenGL 4.5. Trois fois plus rapide que le forward à 1 024 lumières.](https://lance-leau.github.io/projets/deferred-pbr-engine/)
 
-[[Video: Fourrure temps réel par shell texturing sur le lapin de Stanford : 64 couches instanciées, physique des mèches en compute shader et fins de silhouette en geometry shader.](https://lance-leau.github.io/media/fur/openglapin-thumb.mp4)
+[[Video: Fourrure temps réel par shell texturing sur le lapin de Stanford : 64 couches instanciées, physique des mèches en compute shader et fins de silhouette en geometry shader.](https://lance-leau.github.io/media/fur/wind-thumb.mp4)
 
 ### Fourrure temps réel
 
@@ -552,7 +551,7 @@ Shell texturing sur le lapin de Stanford, 34 835 mèches simulées en compute 
 
 ### Dassault Systèmes : CAO en réalité augmentée
 
-Stage de fin d’études à Munich. Inspecter des maquettes CAO en réalité augmentée, depuis le navigateur du téléphone.](https://lance-leau.github.io/projets/handheld-ar-cad/)
+Projet R&D industriel : inspecter des maquettes CAO en réalité augmentée, depuis le navigateur du téléphone.](https://lance-leau.github.io/projets/handheld-ar-cad/)
 
 [[Video: Stage R&D à l’Institut Langevin sur EyeFlow, la plateforme d’analyse quantitative du flux sanguin rétinien par holographie laser Doppler : recalage non rigide, analyse des flux, et une étape de calcul passée de 90 à 8 secondes.](https://lance-leau.github.io/media/cnrs/vessels-thumb.mp4)
 
@@ -596,11 +595,11 @@ Majeure IMAGE, EPITA, cours de moteurs 3D (OM3D), 2026
 
 [Video: Rotation à 360° du casque DamagedHelmet rendu en temps réel par le moteur, éclairé par une carte d’environnement HDR et deux lumières de contre-jour.](https://lance-leau.github.io/media/om3d/turntable.mp4)
 
-## Le problème
+## Contexte
 
 Rendre des matériaux physiquement plausibles (métal, rugosité, lumière d’environnement HDR) en temps réel, et que le coût reste maîtrisé quand la scène contient des centaines de lumières dynamiques. Le projet part du framework pédagogique OM3D (fenêtre, chargement glTF, abstractions OpenGL).
 
-## Mes contributions
+## Ce que j’ai fait
 
 - Pipeline de rendu différé : shadow map, Z-prepass, G-buffer, passe d’éclairage, tone mapping ACES.
 - Shading PBR Cook-Torrance (distribution GGX, masquage de Smith, Fresnel de Schlick) sur les matériaux glTF métal/rugosité.
@@ -721,7 +720,7 @@ _64 coquilles_
 
 **Temps GPU par passe, 1920×1080 (ms)**
 
-| Coquilles | Coquilles | Physique | Fins |
+| Nombre de coquilles | Rendu des coquilles | Physique | Fins |
 | --- | --- | --- | --- |
 | 16 | 2,42 | 0,12 | 0,27 |
 | 64 | 8,08 | 0,10 | 0,24 |
@@ -741,7 +740,7 @@ URL: https://lance-leau.github.io/projets/handheld-ar-cad/
 
 # Dassault Systèmes : CAO en réalité augmentée
 
-Dassault Systèmes, Munich, stage de fin d’études (PFEE), février 2026 à janvier 2027, équipe internationale, en anglais
+Projet de fin d’études en entreprise (PFEE) avec Dassault Systèmes, février 2026 à janvier 2027, équipe de cinq élèves ingénieurs, en anglais
 
 [Video: Vue éclatée d’une voiture posée sur un parquet en réalité augmentée.](https://lance-leau.github.io/media/pfee/exploded.mp4)
 
@@ -749,27 +748,26 @@ Dassault Systèmes, Munich, stage de fin d’études (PFEE), février 2026 à ja
 
 [Video: La règle AR posée le long d’un vrai mètre ruban affiche 50,0 cm.](https://lance-leau.github.io/media/pfee/tape.mp4)
 
-## Le problème
+## Contexte
 
 Une maquette CAO se manipule d’habitude à la souris, sur grand écran, avec un arbre de pièces. Le sujet : permettre de l’inspecter sur smartphone, dans la vraie pièce, au doigt (sélectionner, cacher, éclater, mesurer), sans application à installer et sans passer par l’arbre. Points d’avancement hebdomadaires avec Dassault Systèmes et tests utilisateurs réguliers.
 
-## Mes contributions
+## Ce que j’ai fait
 
-- Application mobile de visualisation et de manipulation en temps réel de maquettes CAO complexes en réalité augmentée (WebXR, Three.js).
-- Sélection hiérarchique des pièces, interactions multi-touch et manipulation 3D en temps réel des assemblages.
-- Développement en équipe d’ingénieurs internationale, en anglais, avec Git.
+- L’outil de mesure, sur le modèle d’Apple Measure : une règle avec réticule central, en centimètres, mise à jour en direct et fixe dans la pièce. Vérifié au mètre ruban.
+- Les ombres projetées par une lumière directionnelle sur le sol réel, qui suivent la vue éclatée et les pièces cachées.
+- Les gestes : un arbitre de précédence entre gestes concurrents, la rotation de la scène autour du centre du modèle, le recentrage.
+- Le slider de hiérarchie qui règle la granularité de sélection des pièces, et l’interface qui pivote avec le téléphone.
 
 ## Résultats
 
-- **1 pixel** relu par sélection, quelle que soit la taille du modèle (sans latence perceptible sur 245 600 triangles)
 - **50,0 cm** mesurés en AR pour 50 cm au mètre ruban
 
+### Avec l’équipe
+
 - Sélection des pièces par *GPU picking* : chaque pièce rendue avec une couleur d’identifiant dans une cible hors écran limitée à 1×1 pixel, un seul pixel relu, aucun test rayon-triangle sur le CPU. Remplace le raycast de Three.js, dont la latence était perceptible sur un modèle de 245 600 triangles.
-- Ombres projetées sur le sol réel (plan proxy transparent composé sur le flux caméra), compatibles avec la vue éclatée et les pièces cachées.
 - Mise à l’échelle via le repère de la caméra plutôt que le maillage : aucune distorsion, modèle ancré.
 - Gestes repensés après tests utilisateurs : abandon du joystick et des deux modes au profit de gestes à deux doigts et d’un état qui suit la sélection.
-
-Liste ci-dessus : travail de l’équipe.
 
 ## Détails techniques
 
@@ -797,11 +795,11 @@ Institut Langevin (CNRS / ESPCI Paris), avec l’hôpital des Quinze-Vingts, sta
 
 [Video: Carte des artères (rouge) et des veines (bleu) autour du nerf optique, avec la distribution des vitesses du sang qui pulse au rythme cardiaque.](https://lance-leau.github.io/media/cnrs/velocity.mp4)
 
-## Le problème
+## Contexte
 
 L’holographie laser Doppler filme la rétine à très haute cadence et permet de mesurer le flux sanguin dans les vaisseaux, en clinique (hôpital des Quinze-Vingts). EyeFlow transforme ces données brutes en mesures quantitatives : vitesses, débit, pulsatilité des artères et des veines. Il fallait rendre ces analyses plus robustes et plus rapides, sur des vidéos de rétine qui bougent.
 
-## Mes contributions
+## Ce que j’ai fait
 
 - Recalage d’images **non rigide** pour stabiliser les vidéos de rétine, développé puis intégré à la chaîne EyeFlow.
 - Analyse des flux : contributions aux analyses harmoniques et de Womersley, et à l’analyse des champs de déplacement ; outils d’analyse des données brutes du capteur (FFT, fichiers HDF5).
@@ -825,7 +823,7 @@ _Flux rétinien en holographie Doppler_
 
 _Débit sanguin par segment_
 
-TechnologiesMATLAB, Traitement d’image, FFT, HDF5
+TechnologiesMATLAB, Recalage d’images, FFT, HDF5
 
 CodeCode privé
 
@@ -851,11 +849,11 @@ Images par seconde · 320×240 · GTX 1650
 
 ×14,8
 
-## Le problème
+## Contexte
 
 Détecter en temps réel les objets en mouvement sur fond statique dans un flux vidéo GStreamer. L’algorithme est imposé (fond par *reservoir sampling*, morphologie, seuillage par hystérésis) ; l’enjeu est de le porter sur GPU et de l’optimiser en s’appuyant sur des mesures.
 
-## Mes contributions
+## Ce que j’ai fait
 
 - Profilage avec Nsight Systems et Nsight Compute : un kernel concentre 66,5 % du temps GPU et il est limité par la mémoire (3,4 % de débit de calcul contre 58 % de débit mémoire).
 - Identification des goulots d’étranglement qui ont orienté les optimisations de l’équipe (passage AoS vers SoA pour des accès coalescents, work per thread), et participation à celles-ci.
@@ -921,11 +919,11 @@ Introduction à la synthèse d’images, EPITA, en binôme avec Thomas Scheepers
 
 [Video: Une sphère glisse sur un cube sculpté et fond dans la matière par union lissée, pendant que la caméra tourne.](https://lance-leau.github.io/media/raymarch/anim.mp4)
 
-## Le problème
+## Contexte
 
 Sculpter des formes 3D sans maillage : chaque objet est une fonction de distance signée (SDF), combinée aux autres par opérations booléennes ou union lissée, et la scène se modifie pendant le rendu. Le tout sur CPU, en temps réel, alors que le premier prototype tournait à 7 images par seconde.
 
-## Mes contributions
+## Ce que j’ai fait
 
 - Ray marcher et outil de modélisation en C++17 réalisés en binôme : six primitives, CSG, union lissée cubique écrite à la main, textures triplanaires, aperçu en direct, import/export de scènes.
 - Optimisations : OpenMP sur la boucle de pixels, terminaison anticipée des rayons, anti-aliasing adaptatif (seuls les bords sont suréchantillonnés).
@@ -978,11 +976,11 @@ EPITA, en binôme avec Thomas Scheepers
 
 [Video: Feu de camp nocturne sous un trépied, flammes et étincelles, le sol éclairé en orange.](https://lance-leau.github.io/media/fire/fire.mp4)
 
-## Le problème
+## Contexte
 
 Rendre un feu crédible en temps réel avec des particules : flammes, fumée, braises et étincelles, chacune avec son comportement, qui éclairent la scène qui les entoure.
 
-## Mes contributions
+## Ce que j’ai fait
 
 - Quatre systèmes de particules (flammes, fumée, braises, étincelles) simulés sur CPU : position d’origine, vitesse, durée de vie, âge ; position et âge envoyés au GPU dans un VBO.
 - Ordre de rendu et blending : décor opaque d’abord, puis fumée en alpha et feu en additif sans écriture de profondeur.
@@ -1011,11 +1009,11 @@ EPITA, en binôme avec Thomas Scheepers
 
 ![Panorama d’une rue en bord de mer assemblé à partir de plusieurs photos](https://lance-leau.github.io/media/panorama/result-1251.jpg)
 
-## Le problème
+## Contexte
 
 Assembler automatiquement N photos qui se chevauchent en un seul panorama cohérent, sans intervention manuelle et sans que la déformation s’accumule d’une image à l’autre.
 
-## Mes contributions
+## Ce que j’ai fait
 
 - Pipeline : détection SIFT, appariement codé à la main (ratio de Lowe
 - Image de référence centrale : les homographies partent du centre vers l’extérieur pour limiter la déformation.

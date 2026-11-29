@@ -32,7 +32,7 @@
 <div class="lang-banner" hidden lang="en"><p>This site is in French. <a href="/en/projects/campfire-particles/" hreflang="en-US">Read it in English</a></p><button type="button" class="lang-banner__x" aria-label="Close">×</button></div>
 <header class="site-header wrap">
   <a class="brand" href="/">Lancelot Doucet</a>
-  <nav class="links" aria-label="Liens"><a href="https://github.com/lance-leau" rel="me">GitHub</a><a href="https://www.linkedin.com/in/lancelot-doucet" rel="me">LinkedIn</a><a href="mailto:lancelot.dou7@gmail.com">Email</a><a class="lang" href="/en/projects/campfire-particles/" hreflang="en-US" lang="en">English</a></nav>
+  <nav class="links" aria-label="Liens"><a class="opt" href="https://github.com/lance-leau" rel="me">GitHub</a><a class="opt" href="https://www.linkedin.com/in/lancelot-doucet" rel="me">LinkedIn</a><a class="opt" href="mailto:lancelot.dou7@gmail.com">Email</a><a class="opt" href="/cv-lancelot-doucet.pdf">CV</a><a class="lang" href="/en/projects/campfire-particles/" hreflang="en-US" lang="en">English</a></nav>
 </header>
 <main id="main">
 
@@ -47,8 +47,8 @@
     </video>
     <p class="sr-only">Feu de camp nocturne sous un trépied, flammes et étincelles, le sol éclairé en orange.</p></div></div>
   <div class="wrap prose">
-    <section><h2>Le problème</h2><p>Rendre un feu crédible en temps réel avec des particules : flammes, fumée, braises et étincelles, chacune avec son comportement, qui éclairent la scène qui les entoure.</p></section>
-    <section><h2>Mes contributions</h2><ul><li>Quatre systèmes de particules (flammes, fumée, braises, étincelles) simulés sur CPU : position d’origine, vitesse, durée de vie, âge ; position et âge envoyés au GPU dans un VBO.</li><li>Ordre de rendu et blending : décor opaque d’abord, puis fumée en alpha et feu en additif sans écriture de profondeur.</li><li>Lumière ponctuelle qui vacille (somme de trois sinusoïdes), Blinn-Phong et atténuation en inverse du carré sur le bois et le sol.</li><li>Import .obj, skybox, sol, brouillard, caméra libre.</li></ul></section>
+    <section><h2>Contexte</h2><p>Rendre un feu crédible en temps réel avec des particules : flammes, fumée, braises et étincelles, chacune avec son comportement, qui éclairent la scène qui les entoure.</p></section>
+    <section><h2>Ce que j’ai fait</h2><ul><li>Quatre systèmes de particules (flammes, fumée, braises, étincelles) simulés sur CPU : position d’origine, vitesse, durée de vie, âge ; position et âge envoyés au GPU dans un VBO.</li><li>Ordre de rendu et blending : décor opaque d’abord, puis fumée en alpha et feu en additif sans écriture de profondeur.</li><li>Lumière ponctuelle qui vacille (somme de trois sinusoïdes), Blinn-Phong et atténuation en inverse du carré sur le bois et le sol.</li><li>Import .obj, skybox, sol, brouillard, caméra libre.</li></ul></section>
     <section><h2>Résultats</h2><p>Scène fluide en temps réel avec les quatre systèmes actifs et l’éclairage dynamique. Pistes notées en fin de projet : pool de particules à taille fixe, textures sur les particules et sur les maillages.</p></section>
     
     <section class="aside">
@@ -62,7 +62,7 @@
 </main>
 <footer class="site-footer wrap">
   <p>Lancelot Doucet, 2026</p>
-  <p><a href="mailto:lancelot.dou7@gmail.com">lancelot.dou7@gmail.com</a></p>
+  <p class="foot-links"><a href="mailto:lancelot.dou7@gmail.com">lancelot.dou7@gmail.com</a><a href="https://github.com/lance-leau">GitHub</a><a href="https://www.linkedin.com/in/lancelot-doucet">LinkedIn</a><a href="/cv-lancelot-doucet.pdf">CV</a></p>
 </footer>
 </body>
 </html>

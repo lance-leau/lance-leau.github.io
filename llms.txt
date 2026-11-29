@@ -1,6 +1,6 @@
 # Lancelot Doucet
 
-> Graphics & Imaging Engineer, EPITA (IMAGE major, class of 2027). Graphics Programmer Available for a six-month engineering internship in 2027.
+> Graphics & Imaging Engineer, EPITA (IMAGE major, class of 2027). Graphics Programmer Available for a six-month engineering internship starting February 2027.
 
 Bilingual site: French at https://lance-leau.github.io/ (default), English at https://lance-leau.github.io/en/. Static HTML; the same facts as JSON at https://lance-leau.github.io/projects.json and as Markdown at https://lance-leau.github.io/llms-full.txt. Each project page states the problem, technologies, personal contributions, measured results, and what was added specifically for the portfolio.
 
@@ -21,6 +21,7 @@ Bilingual site: French at https://lance-leau.github.io/ (default), English at ht
 - GitHub: https://github.com/lance-leau
 - LinkedIn: https://www.linkedin.com/in/lancelot-doucet
 - Email: lancelot.dou7@gmail.com
+- CV: https://lance-leau.github.io/cv-lancelot-doucet.pdf
 
 ## Optional
 - [Full text of every page, Markdown](https://lance-leau.github.io/llms-full.txt)

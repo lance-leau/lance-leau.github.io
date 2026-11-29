@@ -18,13 +18,13 @@
 <meta property="og:description" content="Fourrure temps réel par shell texturing sur le lapin de Stanford : 64 couches instanciées, physique des mèches en compute shader et fins de silhouette en geometry shader.">
 <meta property="og:url" content="https://lance-leau.github.io/projets/realtime-fur/">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:image" content="https://lance-leau.github.io/media/fur/openglapin-thumb-poster.jpg">
+<meta property="og:image" content="https://lance-leau.github.io/media/fur/wind-thumb-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="stylesheet" href="/css/main.css">
 <script type="module" src="/js/main.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://lance-leau.github.io/projets/realtime-fur/","name":"Fourrure temps réel","headline":"Fourrure temps réel","description":"Fourrure temps réel par shell texturing sur le lapin de Stanford : 64 couches instanciées, physique des mèches en compute shader et fins de silhouette en geometry shader.","url":"https://lance-leau.github.io/projets/realtime-fur/","inLanguage":"fr","dateCreated":"2026","author":{"@id":"https://lance-leau.github.io/#person","@type":"Person","name":"Lancelot Doucet"},"keywords":"C++, OpenGL 4.5, GLSL, Compute shaders, Geometry shaders","codeRepository":"https://github.com/lance-leau/fur-shell-texturing","image":"https://lance-leau.github.io/media/fur/openglapin-thumb-poster.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://lance-leau.github.io/projets/realtime-fur/","name":"Fourrure temps réel","headline":"Fourrure temps réel","description":"Fourrure temps réel par shell texturing sur le lapin de Stanford : 64 couches instanciées, physique des mèches en compute shader et fins de silhouette en geometry shader.","url":"https://lance-leau.github.io/projets/realtime-fur/","inLanguage":"fr","dateCreated":"2026","author":{"@id":"https://lance-leau.github.io/#person","@type":"Person","name":"Lancelot Doucet"},"keywords":"C++, OpenGL 4.5, GLSL, Compute shaders, Geometry shaders","codeRepository":"https://github.com/lance-leau/fur-shell-texturing","image":"https://lance-leau.github.io/media/fur/wind-thumb-poster.jpg"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lancelot Doucet","item":"https://lance-leau.github.io/"},{"@type":"ListItem","position":2,"name":"Fourrure temps réel","item":"https://lance-leau.github.io/projets/realtime-fur/"}]}</script>
 </head>
 <body>
@@ -32,7 +32,7 @@
 <div class="lang-banner" hidden lang="en"><p>This site is in French. <a href="/en/projects/realtime-fur/" hreflang="en-US">Read it in English</a></p><button type="button" class="lang-banner__x" aria-label="Close">×</button></div>
 <header class="site-header wrap">
   <a class="brand" href="/">Lancelot Doucet</a>
-  <nav class="links" aria-label="Liens"><a href="https://github.com/lance-leau" rel="me">GitHub</a><a href="https://www.linkedin.com/in/lancelot-doucet" rel="me">LinkedIn</a><a href="mailto:lancelot.dou7@gmail.com">Email</a><a class="lang" href="/en/projects/realtime-fur/" hreflang="en-US" lang="en">English</a></nav>
+  <nav class="links" aria-label="Liens"><a class="opt" href="https://github.com/lance-leau" rel="me">GitHub</a><a class="opt" href="https://www.linkedin.com/in/lancelot-doucet" rel="me">LinkedIn</a><a class="opt" href="mailto:lancelot.dou7@gmail.com">Email</a><a class="opt" href="/cv-lancelot-doucet.pdf">CV</a><a class="lang" href="/en/projects/realtime-fur/" hreflang="en-US" lang="en">English</a></nav>
 </header>
 <main id="main">
 
@@ -51,8 +51,8 @@
     <figcaption><b>La vidéo du projet (2 min)</b> : fourrure qui pousse, coquilles, densité, 9 pelages, fins, physique, vent, et les mêmes shaders sur 1,7 million de brins d’herbe.</figcaption>
   </figure></div>
   <div class="wrap prose">
-    <section><h2>Le problème</h2><p>Afficher une fourrure dense qui réagit au vent et à l’inertie, en temps réel, sans modéliser chaque poil en géométrie. C’est la technique des jeux (Shadow of the Colossus, Dark Souls, Genshin Impact) : des couches empilées pour le volume, une physique simplifiée pour le mouvement.</p></section>
-    <section><h2>Mes contributions</h2><ul><li>Shell texturing en un seul draw call instancié : 64 coquilles le long des normales, découpées en mèches par le fragment shader.</li><li>Physique par mèche dans un compute shader : intégration de Verlet, ressort vers la position de repos, gravité, vent en bruit 3D, pas fixe à 240 Hz.</li><li>Fins générées par geometry shader sur la silhouette pour combler les trous des coquilles vues de profil (Lengyel et al., 2001).</li><li>Optimisations : index buffer dédupliqué (de 208 998 à 34 835 sommets), bruit du vent déplacé du fragment vers le compute.</li></ul></section>
+    <section><h2>Contexte</h2><p>Afficher une fourrure dense qui réagit au vent et à l’inertie, en temps réel, sans modéliser chaque poil en géométrie. C’est la technique des jeux (Shadow of the Colossus, Dark Souls, Genshin Impact) : des couches empilées pour le volume, une physique simplifiée pour le mouvement.</p></section>
+    <section><h2>Ce que j’ai fait</h2><ul><li>Shell texturing en un seul draw call instancié : 64 coquilles le long des normales, découpées en mèches par le fragment shader.</li><li>Physique par mèche dans un compute shader : intégration de Verlet, ressort vers la position de repos, gravité, vent en bruit 3D, pas fixe à 240 Hz.</li><li>Fins générées par geometry shader sur la silhouette pour combler les trous des coquilles vues de profil (Lengyel et al., 2001).</li><li>Optimisations : index buffer dédupliqué (de 208 998 à 34 835 sommets), bruit du vent déplacé du fragment vers le compute.</li></ul></section>
     <section><h2>Résultats</h2>
       
 <ul class="metrics" role="list">
@@ -115,7 +115,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <div class="table-wrap">
   <table class="data">
     <caption>Temps GPU par passe, 1920×1080 (ms)</caption>
-    <thead><tr><th scope="col" class="">Coquilles</th><th scope="col" class="r">Coquilles</th><th scope="col" class="r">Physique</th><th scope="col" class="r">Fins</th></tr></thead>
+    <thead><tr><th scope="col" class="">Nombre de coquilles</th><th scope="col" class="r">Rendu des coquilles</th><th scope="col" class="r">Physique</th><th scope="col" class="r">Fins</th></tr></thead>
     <tbody>
       <tr class=""><th scope="row">16</th><td class="r">2,42</td><td class="r">0,12</td><td class="r">0,27</td></tr><tr class="hl"><th scope="row">64</th><td class="r">8,08</td><td class="r">0,10</td><td class="r">0,24</td></tr><tr class=""><th scope="row">128</th><td class="r">21,68</td><td class="r">0,10</td><td class="r">0,25</td></tr>
     </tbody>
@@ -133,7 +133,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 </main>
 <footer class="site-footer wrap">
   <p>Lancelot Doucet, 2026</p>
-  <p><a href="mailto:lancelot.dou7@gmail.com">lancelot.dou7@gmail.com</a></p>
+  <p class="foot-links"><a href="mailto:lancelot.dou7@gmail.com">lancelot.dou7@gmail.com</a><a href="https://github.com/lance-leau">GitHub</a><a href="https://www.linkedin.com/in/lancelot-doucet">LinkedIn</a><a href="/cv-lancelot-doucet.pdf">CV</a></p>
 </footer>
 </body>
 </html>

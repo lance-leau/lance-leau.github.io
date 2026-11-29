@@ -177,3 +177,9 @@ table.data tr.hl th, table.data tr.hl td { color: var(--text); font-weight: 600;
 .donut--single { max-width: 420px; margin: 24px 0; }
 @media (max-width: 700px) { .donuts { grid-template-columns: 1fr; } }
 .donuts { width: min(1208px, calc(100vw - 2 * var(--gutter))); }
+.intro h1 { font-size: clamp(38px, 5.4vw, 78px); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+@media (max-width: 640px) {
+  .links .opt { display: none; }
+  .site-header { align-items: center; }
+}

@@ -18,13 +18,13 @@
 <meta property="og:description" content="Real-time shell-textured fur on the Stanford bunny: 64 instanced layers, strand physics in a compute shader and silhouette fins in a geometry shader.">
 <meta property="og:url" content="https://lance-leau.github.io/en/projects/realtime-fur/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://lance-leau.github.io/media/fur/openglapin-thumb-poster.jpg">
+<meta property="og:image" content="https://lance-leau.github.io/media/fur/wind-thumb-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/katex/katex.min.css">
 <link rel="stylesheet" href="/css/main.css">
 <script type="module" src="/js/main.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://lance-leau.github.io/en/projects/realtime-fur/","name":"Real-time fur","headline":"Real-time fur","description":"Real-time shell-textured fur on the Stanford bunny: 64 instanced layers, strand physics in a compute shader and silhouette fins in a geometry shader.","url":"https://lance-leau.github.io/en/projects/realtime-fur/","inLanguage":"en-US","dateCreated":"2026","author":{"@id":"https://lance-leau.github.io/#person","@type":"Person","name":"Lancelot Doucet"},"keywords":"C++, OpenGL 4.5, GLSL, Compute shaders, Geometry shaders","codeRepository":"https://github.com/lance-leau/fur-shell-texturing","image":"https://lance-leau.github.io/media/fur/openglapin-thumb-poster.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://lance-leau.github.io/en/projects/realtime-fur/","name":"Real-time fur","headline":"Real-time fur","description":"Real-time shell-textured fur on the Stanford bunny: 64 instanced layers, strand physics in a compute shader and silhouette fins in a geometry shader.","url":"https://lance-leau.github.io/en/projects/realtime-fur/","inLanguage":"en-US","dateCreated":"2026","author":{"@id":"https://lance-leau.github.io/#person","@type":"Person","name":"Lancelot Doucet"},"keywords":"C++, OpenGL 4.5, GLSL, Compute shaders, Geometry shaders","codeRepository":"https://github.com/lance-leau/fur-shell-texturing","image":"https://lance-leau.github.io/media/fur/wind-thumb-poster.jpg"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lancelot Doucet","item":"https://lance-leau.github.io/en/"},{"@type":"ListItem","position":2,"name":"Real-time fur","item":"https://lance-leau.github.io/en/projects/realtime-fur/"}]}</script>
 </head>
 <body>
@@ -32,7 +32,7 @@
 
 <header class="site-header wrap">
   <a class="brand" href="/en/">Lancelot Doucet</a>
-  <nav class="links" aria-label="Links"><a href="https://github.com/lance-leau" rel="me">GitHub</a><a href="https://www.linkedin.com/in/lancelot-doucet" rel="me">LinkedIn</a><a href="mailto:lancelot.dou7@gmail.com">Email</a><a class="lang" href="/projets/realtime-fur/" hreflang="fr" lang="fr">Fran√ßais</a></nav>
+  <nav class="links" aria-label="Links"><a class="opt" href="https://github.com/lance-leau" rel="me">GitHub</a><a class="opt" href="https://www.linkedin.com/in/lancelot-doucet" rel="me">LinkedIn</a><a class="opt" href="mailto:lancelot.dou7@gmail.com">Email</a><a class="opt" href="/cv-lancelot-doucet.pdf">CV</a><a class="lang" href="/projets/realtime-fur/" hreflang="fr" lang="fr">Fran√ßais</a></nav>
 </header>
 <main id="main">
 
@@ -51,8 +51,8 @@
     <figcaption><b>The project video (2 min)</b>: growing fur, shells, density, 9 coats, fins, physics, wind, and the same shaders on 1.7 million grass blades.</figcaption>
   </figure></div>
   <div class="wrap prose">
-    <section><h2>The problem</h2><p>Display dense fur that reacts to wind and inertia, in real time, without modelling every hair as geometry. This is the games technique (Shadow of the Colossus, Dark Souls, Genshin Impact): stacked layers for volume, simplified physics for motion.</p></section>
-    <section><h2>My contributions</h2><ul><li>Shell texturing in a single instanced draw call: 64 shells along the normals, cut into strands by the fragment shader.</li><li>Per-strand physics in a compute shader: Verlet integration, spring towards the rest pose, gravity, 3D-noise wind, fixed 240 Hz step.</li><li>Geometry-shader fins on the silhouette to fill the gaps of edge-on shells (Lengyel et al., 2001).</li><li>Optimisations: de-duplicated index buffer (from 208,998 to 34,835 vertices), wind noise moved from fragment to compute.</li></ul></section>
+    <section><h2>Context</h2><p>Display dense fur that reacts to wind and inertia, in real time, without modelling every hair as geometry. This is the games technique (Shadow of the Colossus, Dark Souls, Genshin Impact): stacked layers for volume, simplified physics for motion.</p></section>
+    <section><h2>What I did</h2><ul><li>Shell texturing in a single instanced draw call: 64 shells along the normals, cut into strands by the fragment shader.</li><li>Per-strand physics in a compute shader: Verlet integration, spring towards the rest pose, gravity, 3D-noise wind, fixed 240 Hz step.</li><li>Geometry-shader fins on the silhouette to fill the gaps of edge-on shells (Lengyel et al., 2001).</li><li>Optimisations: de-duplicated index buffer (from 208,998 to 34,835 vertices), wind noise moved from fragment to compute.</li></ul></section>
     <section><h2>Results</h2>
       
 <ul class="metrics" role="list">
@@ -115,7 +115,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">‚Ä
 <div class="table-wrap">
   <table class="data">
     <caption>GPU time per pass, 1920√ó1080 (ms)</caption>
-    <thead><tr><th scope="col" class="">Shells</th><th scope="col" class="r">Shells</th><th scope="col" class="r">Physics</th><th scope="col" class="r">Fins</th></tr></thead>
+    <thead><tr><th scope="col" class="">Shell count</th><th scope="col" class="r">Shell rendering</th><th scope="col" class="r">Physics</th><th scope="col" class="r">Fins</th></tr></thead>
     <tbody>
       <tr class=""><th scope="row">16</th><td class="r">2.42</td><td class="r">0.12</td><td class="r">0.27</td></tr><tr class="hl"><th scope="row">64</th><td class="r">8.08</td><td class="r">0.10</td><td class="r">0.24</td></tr><tr class=""><th scope="row">128</th><td class="r">21.68</td><td class="r">0.10</td><td class="r">0.25</td></tr>
     </tbody>
@@ -133,7 +133,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">‚Ä
 </main>
 <footer class="site-footer wrap">
   <p>Lancelot Doucet, 2026</p>
-  <p><a href="mailto:lancelot.dou7@gmail.com">lancelot.dou7@gmail.com</a></p>
+  <p class="foot-links"><a href="mailto:lancelot.dou7@gmail.com">lancelot.dou7@gmail.com</a><a href="https://github.com/lance-leau">GitHub</a><a href="https://www.linkedin.com/in/lancelot-doucet">LinkedIn</a><a href="/cv-lancelot-doucet.pdf">CV</a></p>
 </footer>
 </body>
 </html>

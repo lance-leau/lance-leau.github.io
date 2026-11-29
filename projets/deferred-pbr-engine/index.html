@@ -32,7 +32,7 @@
 <div class="lang-banner" hidden lang="en"><p>This site is in French. <a href="/en/projects/deferred-pbr-engine/" hreflang="en-US">Read it in English</a></p><button type="button" class="lang-banner__x" aria-label="Close">×</button></div>
 <header class="site-header wrap">
   <a class="brand" href="/">Lancelot Doucet</a>
-  <nav class="links" aria-label="Liens"><a href="https://github.com/lance-leau" rel="me">GitHub</a><a href="https://www.linkedin.com/in/lancelot-doucet" rel="me">LinkedIn</a><a href="mailto:lancelot.dou7@gmail.com">Email</a><a class="lang" href="/en/projects/deferred-pbr-engine/" hreflang="en-US" lang="en">English</a></nav>
+  <nav class="links" aria-label="Liens"><a class="opt" href="https://github.com/lance-leau" rel="me">GitHub</a><a class="opt" href="https://www.linkedin.com/in/lancelot-doucet" rel="me">LinkedIn</a><a class="opt" href="mailto:lancelot.dou7@gmail.com">Email</a><a class="opt" href="/cv-lancelot-doucet.pdf">CV</a><a class="lang" href="/en/projects/deferred-pbr-engine/" hreflang="en-US" lang="en">English</a></nav>
 </header>
 <main id="main">
 
@@ -47,8 +47,8 @@
     </video>
     <p class="sr-only">Rotation à 360° du casque DamagedHelmet rendu en temps réel par le moteur, éclairé par une carte d’environnement HDR et deux lumières de contre-jour.</p></div></div>
   <div class="wrap prose">
-    <section><h2>Le problème</h2><p>Rendre des matériaux physiquement plausibles (métal, rugosité, lumière d’environnement HDR) en temps réel, et que le coût reste maîtrisé quand la scène contient des centaines de lumières dynamiques. Le projet part du framework pédagogique OM3D (fenêtre, chargement glTF, abstractions OpenGL).</p></section>
-    <section><h2>Mes contributions</h2><ul><li>Pipeline de rendu différé : shadow map, Z-prepass, G-buffer, passe d’éclairage, tone mapping ACES.</li><li>Shading PBR Cook-Torrance (distribution GGX, masquage de Smith, Fresnel de Schlick) sur les matériaux glTF métal/rugosité.</li><li>Éclairage par l’environnement en <em>split-sum</em> : LUT de BRDF précalculée en compute shader (échantillonnage d’importance GGX).</li><li>Lumières ponctuelles en <em>light volumes</em> avec atténuation fenêtrée, ombres PCF, profilage GPU de chaque passe.</li></ul></section>
+    <section><h2>Contexte</h2><p>Rendre des matériaux physiquement plausibles (métal, rugosité, lumière d’environnement HDR) en temps réel, et que le coût reste maîtrisé quand la scène contient des centaines de lumières dynamiques. Le projet part du framework pédagogique OM3D (fenêtre, chargement glTF, abstractions OpenGL).</p></section>
+    <section><h2>Ce que j’ai fait</h2><ul><li>Pipeline de rendu différé : shadow map, Z-prepass, G-buffer, passe d’éclairage, tone mapping ACES.</li><li>Shading PBR Cook-Torrance (distribution GGX, masquage de Smith, Fresnel de Schlick) sur les matériaux glTF métal/rugosité.</li><li>Éclairage par l’environnement en <em>split-sum</em> : LUT de BRDF précalculée en compute shader (échantillonnage d’importance GGX).</li><li>Lumières ponctuelles en <em>light volumes</em> avec atténuation fenêtrée, ombres PCF, profilage GPU de chaque passe.</li></ul></section>
     <section><h2>Résultats</h2>
       
 <ul class="metrics" role="list">
@@ -128,7 +128,7 @@
 </main>
 <footer class="site-footer wrap">
   <p>Lancelot Doucet, 2026</p>
-  <p><a href="mailto:lancelot.dou7@gmail.com">lancelot.dou7@gmail.com</a></p>
+  <p class="foot-links"><a href="mailto:lancelot.dou7@gmail.com">lancelot.dou7@gmail.com</a><a href="https://github.com/lance-leau">GitHub</a><a href="https://www.linkedin.com/in/lancelot-doucet">LinkedIn</a><a href="/cv-lancelot-doucet.pdf">CV</a></p>
 </footer>
 </body>
 </html>

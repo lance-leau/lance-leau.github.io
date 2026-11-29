@@ -6,8 +6,8 @@
       "en": "Graphics & Imaging Engineer"
     },
     "availability": {
-      "fr": "Disponible pour un stage ingénieur de six mois en 2027.",
-      "en": "Available for a six-month engineering internship in 2027."
+      "fr": "Disponible pour un stage ingénieur de six mois à partir de février 2027.",
+      "en": "Available for a six-month engineering internship starting February 2027."
     },
     "school": {
       "name": "EPITA",
@@ -18,7 +18,8 @@
     "links": {
       "github": "https://github.com/lance-leau",
       "email": "lancelot.dou7@gmail.com",
-      "linkedin": "https://www.linkedin.com/in/lancelot-doucet"
+      "linkedin": "https://www.linkedin.com/in/lancelot-doucet",
+      "cv": "/cv-lancelot-doucet.pdf"
     },
     "site": "https://lance-leau.github.io/"
   },
@@ -192,24 +193,26 @@
       },
       "fr": {
         "title": "Dassault Systèmes : CAO en réalité augmentée",
-        "context": "Dassault Systèmes, Munich · stage de fin d’études (PFEE) · février 2026 à janvier 2027 · équipe internationale, en anglais",
+        "context": "Projet de fin d’études en entreprise (PFEE) avec Dassault Systèmes, février 2026 à janvier 2027, équipe de cinq élèves ingénieurs, en anglais",
         "summary": "Projet de fin d’études avec Dassault Systèmes : poser, explorer et mesurer une maquette CAO en réalité augmentée, dans le navigateur d’un smartphone.",
         "problem": "Une maquette CAO se manipule d’habitude à la souris, sur grand écran, avec un arbre de pièces. Le sujet : permettre de l’inspecter sur smartphone, dans la vraie pièce, au doigt (sélectionner, cacher, éclater, mesurer), sans application à installer et sans passer par l’arbre. Points d’avancement hebdomadaires avec Dassault Systèmes et tests utilisateurs réguliers.",
         "contributions": [
-          "Application mobile de visualisation et de manipulation en temps réel de maquettes CAO complexes en réalité augmentée (WebXR, Three.js).",
-          "Sélection hiérarchique des pièces, interactions multi-touch et manipulation 3D en temps réel des assemblages.",
-          "Développement en équipe d’ingénieurs internationale, en anglais, avec Git."
+          "L’outil de mesure, sur le modèle d’Apple Measure : une règle avec réticule central, en centimètres, mise à jour en direct et fixe dans la pièce. Vérifié au mètre ruban.",
+          "Les ombres projetées par une lumière directionnelle sur le sol réel, qui suivent la vue éclatée et les pièces cachées.",
+          "Les gestes : un arbitre de précédence entre gestes concurrents, la rotation de la scène autour du centre du modèle, le recentrage.",
+          "Le slider de hiérarchie qui règle la granularité de sélection des pièces, et l’interface qui pivote avec le téléphone."
         ]
       },
       "en": {
         "title": "Dassault Systèmes: CAD in augmented reality",
-        "context": "Dassault Systèmes, Munich · end-of-studies internship (PFEE) · February 2026 to January 2027 · international team, in English",
+        "context": "End-of-studies industrial project (PFEE) with Dassault Systèmes, February 2026 to January 2027, team of five engineering students, in English",
         "summary": "End-of-studies project with Dassault Systèmes: place, explore and measure a CAD model in augmented reality, in a smartphone browser.",
         "problem": "CAD models are usually handled with a mouse, on a large screen, through a part tree. The brief: inspect one on a smartphone, in the real room, by touch (select, hide, explode, measure), with no app to install and without the tree. Weekly reviews with Dassault Systèmes and regular user tests.",
         "contributions": [
-          "A mobile app for real-time visualisation and manipulation of complex CAD models in augmented reality (WebXR, Three.js).",
-          "Hierarchical part selection, multi-touch interaction and real-time 3D manipulation of assemblies.",
-          "Development in a globally distributed engineering team, in English, with Git."
+          "The measuring tool, modelled on Apple Measure: a ruler with a centre crosshair, in centimetres, updated live and fixed in the room. Checked against a tape measure.",
+          "Shadows cast by a directional light onto the real floor, following the exploded view and hidden parts.",
+          "Gestures: a precedence arbiter between competing gestures, scene rotation around the model centre, recentering.",
+          "The hierarchy slider that sets how coarse part selection is, and a UI that rotates with the phone."
         ]
       },
       "data": {
@@ -223,7 +226,7 @@
       "year": 2026,
       "stack": [
         "MATLAB",
-        "Traitement d’image",
+        "Image registration",
         "FFT",
         "HDF5"
       ],

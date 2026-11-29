@@ -32,7 +32,7 @@
 <div class="lang-banner" hidden lang="en"><p>This site is in French. <a href="/en/projects/panorama-stitching/" hreflang="en-US">Read it in English</a></p><button type="button" class="lang-banner__x" aria-label="Close">×</button></div>
 <header class="site-header wrap">
   <a class="brand" href="/">Lancelot Doucet</a>
-  <nav class="links" aria-label="Liens"><a href="https://github.com/lance-leau" rel="me">GitHub</a><a href="https://www.linkedin.com/in/lancelot-doucet" rel="me">LinkedIn</a><a href="mailto:lancelot.dou7@gmail.com">Email</a><a class="lang" href="/en/projects/panorama-stitching/" hreflang="en-US" lang="en">English</a></nav>
+  <nav class="links" aria-label="Liens"><a class="opt" href="https://github.com/lance-leau" rel="me">GitHub</a><a class="opt" href="https://www.linkedin.com/in/lancelot-doucet" rel="me">LinkedIn</a><a class="opt" href="mailto:lancelot.dou7@gmail.com">Email</a><a class="opt" href="/cv-lancelot-doucet.pdf">CV</a><a class="lang" href="/en/projects/panorama-stitching/" hreflang="en-US" lang="en">English</a></nav>
 </header>
 <main id="main">
 
@@ -47,8 +47,8 @@
       width="1251" height="786" alt="Panorama d’une rue en bord de mer assemblé à partir de plusieurs photos" fetchpriority="high" decoding="async">
   </picture></div></div>
   <div class="wrap prose">
-    <section><h2>Le problème</h2><p>Assembler automatiquement N photos qui se chevauchent en un seul panorama cohérent, sans intervention manuelle et sans que la déformation s’accumule d’une image à l’autre.</p></section>
-    <section><h2>Mes contributions</h2><ul><li>Pipeline : détection SIFT, appariement codé à la main (ratio de Lowe < 0,75), homographie par DLT et RANSAC codé à la main (2 000 itérations, seuil de 4 px), projection et fusion.</li><li>Image de référence centrale : les homographies partent du centre vers l’extérieur pour limiter la déformation.</li><li>Prototype Python (OpenCV) puis version C++, avec évaluation quantitative et 32 tests unitaires.</li></ul></section>
+    <section><h2>Contexte</h2><p>Assembler automatiquement N photos qui se chevauchent en un seul panorama cohérent, sans intervention manuelle et sans que la déformation s’accumule d’une image à l’autre.</p></section>
+    <section><h2>Ce que j’ai fait</h2><ul><li>Pipeline : détection SIFT, appariement codé à la main (ratio de Lowe < 0,75), homographie par DLT et RANSAC codé à la main (2 000 itérations, seuil de 4 px), projection et fusion.</li><li>Image de référence centrale : les homographies partent du centre vers l’extérieur pour limiter la déformation.</li><li>Prototype Python (OpenCV) puis version C++, avec évaluation quantitative et 32 tests unitaires.</li></ul></section>
     <section><h2>Résultats</h2>
 <div class="table-wrap">
   <table class="data">
@@ -72,7 +72,7 @@
 </main>
 <footer class="site-footer wrap">
   <p>Lancelot Doucet, 2026</p>
-  <p><a href="mailto:lancelot.dou7@gmail.com">lancelot.dou7@gmail.com</a></p>
+  <p class="foot-links"><a href="mailto:lancelot.dou7@gmail.com">lancelot.dou7@gmail.com</a><a href="https://github.com/lance-leau">GitHub</a><a href="https://www.linkedin.com/in/lancelot-doucet">LinkedIn</a><a href="/cv-lancelot-doucet.pdf">CV</a></p>
 </footer>
 </body>
 </html>

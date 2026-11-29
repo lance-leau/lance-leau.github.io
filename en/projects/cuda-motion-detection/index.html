@@ -32,7 +32,7 @@
 
 <header class="site-header wrap">
   <a class="brand" href="/en/">Lancelot Doucet</a>
-  <nav class="links" aria-label="Links"><a href="https://github.com/lance-leau" rel="me">GitHub</a><a href="https://www.linkedin.com/in/lancelot-doucet" rel="me">LinkedIn</a><a href="mailto:lancelot.dou7@gmail.com">Email</a><a class="lang" href="/projets/cuda-motion-detection/" hreflang="fr" lang="fr">Français</a></nav>
+  <nav class="links" aria-label="Links"><a class="opt" href="https://github.com/lance-leau" rel="me">GitHub</a><a class="opt" href="https://www.linkedin.com/in/lancelot-doucet" rel="me">LinkedIn</a><a class="opt" href="mailto:lancelot.dou7@gmail.com">Email</a><a class="opt" href="/cv-lancelot-doucet.pdf">CV</a><a class="lang" href="/projets/cuda-motion-detection/" hreflang="fr" lang="fr">Français</a></nav>
 </header>
 <main id="main">
 
@@ -55,8 +55,8 @@
     </div>
   </div></div>
   <div class="wrap prose">
-    <section><h2>The problem</h2><p>Detect moving objects over a static background in a GStreamer video stream, in real time. The algorithm is given (reservoir-sampling background model, morphology, hysteresis thresholding); the challenge is porting it to the GPU and optimising it from measurements.</p></section>
-    <section><h2>My contributions</h2><ul><li>Profiling with Nsight Systems and Nsight Compute: one kernel holds 66.5% of GPU time and is memory-bound (3.4% compute vs 58% memory throughput).</li><li>Bottleneck analysis that drove the team’s optimisations (AoS to SoA for coalesced access, work per thread), and participation in them.</li><li>Wrote the performance analysis report.</li></ul><p class="small">Team: Thomas Scheepers (CPU version and GPU port), Erwan Le Grand and Alex Dreau (optimisations).</p></section>
+    <section><h2>Context</h2><p>Detect moving objects over a static background in a GStreamer video stream, in real time. The algorithm is given (reservoir-sampling background model, morphology, hysteresis thresholding); the challenge is porting it to the GPU and optimising it from measurements.</p></section>
+    <section><h2>What I did</h2><ul><li>Profiling with Nsight Systems and Nsight Compute: one kernel holds 66.5% of GPU time and is memory-bound (3.4% compute vs 58% memory throughput).</li><li>Bottleneck analysis that drove the team’s optimisations (AoS to SoA for coalesced access, work per thread), and participation in them.</li><li>Wrote the performance analysis report.</li></ul><p class="small">Team: Thomas Scheepers (CPU version and GPU port), Erwan Le Grand and Alex Dreau (optimisations).</p></section>
     <section><h2>Results</h2><div class="donuts"><figure class="donut"><picture>
     <source type="image/webp" srcset="/media/gpgpu/donut-naive-900.webp 900w" sizes="(max-width: 640px) 100vw, 420px">
     <img class="" src="/media/gpgpu/donut-naive-900.jpg" srcset="/media/gpgpu/donut-naive-900.jpg 900w" sizes="(max-width: 640px) 100vw, 420px"
@@ -104,7 +104,7 @@
 </main>
 <footer class="site-footer wrap">
   <p>Lancelot Doucet, 2026</p>
-  <p><a href="mailto:lancelot.dou7@gmail.com">lancelot.dou7@gmail.com</a></p>
+  <p class="foot-links"><a href="mailto:lancelot.dou7@gmail.com">lancelot.dou7@gmail.com</a><a href="https://github.com/lance-leau">GitHub</a><a href="https://www.linkedin.com/in/lancelot-doucet">LinkedIn</a><a href="/cv-lancelot-doucet.pdf">CV</a></p>
 </footer>
 </body>
 </html>

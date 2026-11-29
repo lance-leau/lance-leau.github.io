@@ -32,7 +32,7 @@
 <div class="lang-banner" hidden lang="en"><p>This site is in French. <a href="/en/projects/cuda-motion-detection/" hreflang="en-US">Read it in English</a></p><button type="button" class="lang-banner__x" aria-label="Close">×</button></div>
 <header class="site-header wrap">
   <a class="brand" href="/">Lancelot Doucet</a>
-  <nav class="links" aria-label="Liens"><a href="https://github.com/lance-leau" rel="me">GitHub</a><a href="https://www.linkedin.com/in/lancelot-doucet" rel="me">LinkedIn</a><a href="mailto:lancelot.dou7@gmail.com">Email</a><a class="lang" href="/en/projects/cuda-motion-detection/" hreflang="en-US" lang="en">English</a></nav>
+  <nav class="links" aria-label="Liens"><a class="opt" href="https://github.com/lance-leau" rel="me">GitHub</a><a class="opt" href="https://www.linkedin.com/in/lancelot-doucet" rel="me">LinkedIn</a><a class="opt" href="mailto:lancelot.dou7@gmail.com">Email</a><a class="opt" href="/cv-lancelot-doucet.pdf">CV</a><a class="lang" href="/en/projects/cuda-motion-detection/" hreflang="en-US" lang="en">English</a></nav>
 </header>
 <main id="main">
 
@@ -55,8 +55,8 @@
     </div>
   </div></div>
   <div class="wrap prose">
-    <section><h2>Le problème</h2><p>Détecter en temps réel les objets en mouvement sur fond statique dans un flux vidéo GStreamer. L’algorithme est imposé (fond par <em>reservoir sampling</em>, morphologie, seuillage par hystérésis) ; l’enjeu est de le porter sur GPU et de l’optimiser en s’appuyant sur des mesures.</p></section>
-    <section><h2>Mes contributions</h2><ul><li>Profilage avec Nsight Systems et Nsight Compute : un kernel concentre 66,5 % du temps GPU et il est limité par la mémoire (3,4 % de débit de calcul contre 58 % de débit mémoire).</li><li>Identification des goulots d’étranglement qui ont orienté les optimisations de l’équipe (passage AoS vers SoA pour des accès coalescents, work per thread), et participation à celles-ci.</li><li>Rédaction du rapport d’analyse des performances.</li></ul><p class="small">En équipe avec Thomas Scheepers (version CPU et portage GPU), Erwan Le Grand et Alex Dreau (optimisations).</p></section>
+    <section><h2>Contexte</h2><p>Détecter en temps réel les objets en mouvement sur fond statique dans un flux vidéo GStreamer. L’algorithme est imposé (fond par <em>reservoir sampling</em>, morphologie, seuillage par hystérésis) ; l’enjeu est de le porter sur GPU et de l’optimiser en s’appuyant sur des mesures.</p></section>
+    <section><h2>Ce que j’ai fait</h2><ul><li>Profilage avec Nsight Systems et Nsight Compute : un kernel concentre 66,5 % du temps GPU et il est limité par la mémoire (3,4 % de débit de calcul contre 58 % de débit mémoire).</li><li>Identification des goulots d’étranglement qui ont orienté les optimisations de l’équipe (passage AoS vers SoA pour des accès coalescents, work per thread), et participation à celles-ci.</li><li>Rédaction du rapport d’analyse des performances.</li></ul><p class="small">En équipe avec Thomas Scheepers (version CPU et portage GPU), Erwan Le Grand et Alex Dreau (optimisations).</p></section>
     <section><h2>Résultats</h2><div class="donuts"><figure class="donut"><picture>
     <source type="image/webp" srcset="/media/gpgpu/donut-naive-900.webp 900w" sizes="(max-width: 640px) 100vw, 420px">
     <img class="" src="/media/gpgpu/donut-naive-900.jpg" srcset="/media/gpgpu/donut-naive-900.jpg 900w" sizes="(max-width: 640px) 100vw, 420px"
@@ -104,7 +104,7 @@
 </main>
 <footer class="site-footer wrap">
   <p>Lancelot Doucet, 2026</p>
-  <p><a href="mailto:lancelot.dou7@gmail.com">lancelot.dou7@gmail.com</a></p>
+  <p class="foot-links"><a href="mailto:lancelot.dou7@gmail.com">lancelot.dou7@gmail.com</a><a href="https://github.com/lance-leau">GitHub</a><a href="https://www.linkedin.com/in/lancelot-doucet">LinkedIn</a><a href="/cv-lancelot-doucet.pdf">CV</a></p>
 </footer>
 </body>
 </html>

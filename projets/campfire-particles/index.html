@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feu de camp en particules, Lancelot Doucet</title>
+<meta name="description" content="Scène OpenGL interactive : un feu de camp en temps réel fait de quatre systèmes de particules, qui éclaire dynamiquement la scène.">
+<meta name="author" content="Lancelot Doucet">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://lance-leau.github.io/projets/campfire-particles/">
+<link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/projets/campfire-particles/">
+<link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/projects/campfire-particles/">
+<link rel="alternate" hreflang="x-default" href="https://lance-leau.github.io/projets/campfire-particles/">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+<link rel="alternate" type="application/json" title="Projects data" href="/projects.json">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Feu de camp en particules, Lancelot Doucet">
+<meta property="og:description" content="Scène OpenGL interactive : un feu de camp en temps réel fait de quatre systèmes de particules, qui éclaire dynamiquement la scène.">
+<meta property="og:url" content="https://lance-leau.github.io/projets/campfire-particles/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://lance-leau.github.io/media/fire/fire-thumb-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<link rel="stylesheet" href="/css/main.css">
+<script type="module" src="/js/main.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","@id":"https://lance-leau.github.io/projets/campfire-particles/","name":"Feu de camp en particules","headline":"Feu de camp en particules","description":"Scène OpenGL interactive : un feu de camp en temps réel fait de quatre systèmes de particules, qui éclaire dynamiquement la scène.","url":"https://lance-leau.github.io/projets/campfire-particles/","inLanguage":"fr","dateCreated":"2026","author":{"@id":"https://lance-leau.github.io/#person","@type":"Person","name":"Lancelot Doucet"},"keywords":"C++17, OpenGL 3.3, GLSL, GLFW","image":"https://lance-leau.github.io/media/fire/fire-thumb-poster.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lancelot Doucet","item":"https://lance-leau.github.io/"},{"@type":"ListItem","position":2,"name":"Feu de camp en particules","item":"https://lance-leau.github.io/projets/campfire-particles/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="lang-banner" hidden lang="en"><p>This site is in French. <a href="/en/projects/campfire-particles/" hreflang="en-US">Read it in English</a></p><button type="button" class="lang-banner__x" aria-label="Close">×</button></div>
+<header class="site-header wrap">
+  <a class="brand" href="/">Lancelot Doucet</a>
+  <nav class="links" aria-label="Liens"><a href="https://github.com/lance-leau" rel="me">GitHub</a><a href="https://www.linkedin.com/in/lancelot-doucet" rel="me">LinkedIn</a><a href="mailto:lancelot.dou7@gmail.com">Email</a><a class="lang" href="/en/projects/campfire-particles/" hreflang="en-US" lang="en">English</a></nav>
+</header>
+<main id="main">
+
+<article class="page">
+  <header class="wrap page__head">
+    <h1>Feu de camp en particules</h1>
+    <p class="meta">EPITA, en binôme avec Thomas Scheepers</p>
+  </header>
+  <div class="page__hero"><div class="stage"><video class="" muted loop playsinline autoplay preload="auto"
+      poster="/media/fire/fire-poster.jpg" width="1280" height="720" aria-label="Feu de camp nocturne sous un trépied, flammes et étincelles, le sol éclairé en orange.">
+      <source src="/media/fire/fire.mp4" type="video/mp4">
+    </video>
+    <p class="sr-only">Feu de camp nocturne sous un trépied, flammes et étincelles, le sol éclairé en orange.</p></div></div>
+  <div class="wrap prose">
+    <section><h2>Le problème</h2><p>Rendre un feu crédible en temps réel avec des particules : flammes, fumée, braises et étincelles, chacune avec son comportement, qui éclairent la scène qui les entoure.</p></section>
+    <section><h2>Mes contributions</h2><ul><li>Quatre systèmes de particules (flammes, fumée, braises, étincelles) simulés sur CPU : position d’origine, vitesse, durée de vie, âge ; position et âge envoyés au GPU dans un VBO.</li><li>Ordre de rendu et blending : décor opaque d’abord, puis fumée en alpha et feu en additif sans écriture de profondeur.</li><li>Lumière ponctuelle qui vacille (somme de trois sinusoïdes), Blinn-Phong et atténuation en inverse du carré sur le bois et le sol.</li><li>Import .obj, skybox, sol, brouillard, caméra libre.</li></ul></section>
+    <section><h2>Résultats</h2><p>Scène fluide en temps réel avec les quatre systèmes actifs et l’éclairage dynamique. Pistes notées en fin de projet : pool de particules à taille fixe, textures sur les particules et sur les maillages.</p></section>
+    
+    <section class="aside">
+      <p><span>Technologies</span>C++17, OpenGL 3.3, GLSL, GLFW</p>
+      <p><span>Code</span>Code privé</p>
+      <p class="small">Pour la vidéo, un mode capture (caméra fixe, pas de temps fixe) a été ajouté et un sommet manquant du sol a été corrigé.</p>
+    </section>
+    <a class="next" href="/projets/panorama-stitching/"><span>Projet suivant</span>Assemblage de panoramas</a>
+  </div>
+</article>
+</main>
+<footer class="site-footer wrap">
+  <p>Lancelot Doucet, 2026</p>
+  <p><a href="mailto:lancelot.dou7@gmail.com">lancelot.dou7@gmail.com</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,522 @@
+{
+  "person": {
+    "name": "Lancelot Doucet",
+    "jobTitle": {
+      "fr": "Ingénieur en informatique graphique et imagerie",
+      "en": "Graphics & Imaging Engineer"
+    },
+    "availability": {
+      "fr": "Disponible pour un stage ingénieur de six mois en 2027.",
+      "en": "Available for a six-month engineering internship in 2027."
+    },
+    "school": {
+      "name": "EPITA",
+      "url": "https://www.epita.fr",
+      "major": "IMAGE",
+      "classOf": 2027
+    },
+    "links": {
+      "github": "https://github.com/lance-leau",
+      "email": "lancelot.dou7@gmail.com",
+      "linkedin": "https://www.linkedin.com/in/lancelot-doucet"
+    },
+    "site": "https://lance-leau.github.io/"
+  },
+  "generated": "2026-11-29",
+  "projects": [
+    {
+      "slug": "deferred-pbr-engine",
+      "priority": "main",
+      "year": 2026,
+      "stack": [
+        "C++17",
+        "OpenGL 4.5",
+        "GLSL",
+        "glTF 2.0",
+        "Dear ImGui"
+      ],
+      "repository": null,
+      "urls": {
+        "fr": "https://lance-leau.github.io/projets/deferred-pbr-engine/",
+        "en": "https://lance-leau.github.io/en/projects/deferred-pbr-engine/"
+      },
+      "fr": {
+        "title": "Moteur de rendu PBR différé",
+        "context": "Majeure IMAGE, EPITA · cours de moteurs 3D (OM3D) · 2026",
+        "summary": "Moteur de rendu temps réel en C++ / OpenGL 4.5 : rendu différé, matériaux PBR (Cook-Torrance GGX), éclairage par l’environnement, ombres et volumes de lumière.",
+        "problem": "Rendre des matériaux physiquement plausibles (métal, rugosité, lumière d’environnement HDR) en temps réel, et que le coût reste maîtrisé quand la scène contient des centaines de lumières dynamiques. Le projet part du framework pédagogique OM3D (fenêtre, chargement glTF, abstractions OpenGL).",
+        "contributions": [
+          "Pipeline de rendu différé : shadow map, Z-prepass, G-buffer, passe d’éclairage, tone mapping ACES.",
+          "Shading PBR Cook-Torrance (distribution GGX, masquage de Smith, Fresnel de Schlick) sur les matériaux glTF métal/rugosité.",
+          "Éclairage par l’environnement en split-sum : LUT de BRDF précalculée en compute shader (échantillonnage d’importance GGX).",
+          "Lumières ponctuelles en light volumes avec atténuation fenêtrée, ombres PCF, profilage GPU de chaque passe."
+        ],
+        "addedForPortfolio": "Pour ce portfolio, un mode capture et l’émissif dans le G-buffer ont été ajoutés pour produire les images, ainsi qu’un chemin forward servant uniquement à la comparaison ci-dessus."
+      },
+      "en": {
+        "title": "Deferred PBR renderer",
+        "context": "IMAGE major, EPITA · 3D engine course (OM3D) · 2026",
+        "summary": "Real-time renderer in C++ / OpenGL 4.5: deferred shading, PBR materials (Cook-Torrance GGX), image-based lighting, shadows and light volumes.",
+        "problem": "Render physically plausible materials (metalness, roughness, HDR environment light) in real time, and keep the cost under control when the scene holds hundreds of dynamic lights. The project builds on OM3D, the course’s teaching framework (window, glTF loading, OpenGL abstractions).",
+        "contributions": [
+          "Deferred pipeline: shadow map, Z-prepass, G-buffer, lighting pass, ACES tone mapping.",
+          "Cook-Torrance PBR shading (GGX distribution, Smith masking, Schlick Fresnel) on glTF metal/roughness materials.",
+          "Split-sum image-based lighting: BRDF LUT precomputed in a compute shader (GGX importance sampling).",
+          "Point lights as light volumes with windowed falloff, PCF shadows, per-pass GPU profiling."
+        ],
+        "addedForPortfolio": "For this portfolio, a capture mode and emissive output in the G-buffer were added to produce the images, plus a forward path used only for the comparison above."
+      },
+      "data": {
+        "forwardVsDeferred": {
+          "hardware": "NVIDIA GeForce RTX 3060 Laptop GPU (WSL2, Mesa D3D12)",
+          "resolution": "1920x1080",
+          "method": "GPU time per frame from GL_TIME_ELAPSED queries, mean of 300 frames after 30 warm-up frames",
+          "note": "The forward path was added to the engine for this comparison only (same PBR shader, one pass, all lights looped per fragment).",
+          "unit": "ms",
+          "lights": [
+            8,
+            32,
+            128,
+            512,
+            1024,
+            2048
+          ],
+          "forward": [
+            1.324,
+            2.348,
+            6.829,
+            25.401,
+            69.572,
+            162.078
+          ],
+          "deferred": [
+            1.729,
+            1.918,
+            4.352,
+            10.88,
+            20.981,
+            61.219
+          ]
+        }
+      }
+    },
+    {
+      "slug": "realtime-fur",
+      "priority": "main",
+      "year": 2026,
+      "stack": [
+        "C++",
+        "OpenGL 4.5",
+        "GLSL",
+        "Compute shaders",
+        "Geometry shaders"
+      ],
+      "repository": "https://github.com/lance-leau/fur-shell-texturing",
+      "urls": {
+        "fr": "https://lance-leau.github.io/projets/realtime-fur/",
+        "en": "https://lance-leau.github.io/en/projects/realtime-fur/"
+      },
+      "fr": {
+        "title": "Fourrure temps réel",
+        "context": "Projet personnel, cours OpenGL avancé (POGL), EPITA · 2026",
+        "summary": "Fourrure temps réel par shell texturing sur le lapin de Stanford : 64 couches instanciées, physique des mèches en compute shader et fins de silhouette en geometry shader.",
+        "problem": "Afficher une fourrure dense qui réagit au vent et à l’inertie, en temps réel, sans modéliser chaque poil en géométrie. C’est la technique des jeux (Shadow of the Colossus, Dark Souls, Genshin Impact) : des couches empilées pour le volume, une physique simplifiée pour le mouvement.",
+        "contributions": [
+          "Shell texturing en un seul draw call instancié : 64 coquilles le long des normales, découpées en mèches par le fragment shader.",
+          "Physique par mèche dans un compute shader : intégration de Verlet, ressort vers la position de repos, gravité, vent en bruit 3D, pas fixe à 240 Hz.",
+          "Fins générées par geometry shader sur la silhouette pour combler les trous des coquilles vues de profil (Lengyel et al., 2001).",
+          "Optimisations : index buffer dédupliqué (de 208 998 à 34 835 sommets), bruit du vent déplacé du fragment vers le compute."
+        ],
+        "addedForPortfolio": "Les gros plans et la boule de la section détails ont été capturés avec un mode capture ajouté pour le portfolio (couleurs différentes de la version d’origine)."
+      },
+      "en": {
+        "title": "Real-time fur",
+        "context": "Solo project, advanced OpenGL course (POGL), EPITA · 2026",
+        "summary": "Real-time shell-textured fur on the Stanford bunny: 64 instanced layers, strand physics in a compute shader and silhouette fins in a geometry shader.",
+        "problem": "Display dense fur that reacts to wind and inertia, in real time, without modelling every hair as geometry. This is the games technique (Shadow of the Colossus, Dark Souls, Genshin Impact): stacked layers for volume, simplified physics for motion.",
+        "contributions": [
+          "Shell texturing in a single instanced draw call: 64 shells along the normals, cut into strands by the fragment shader.",
+          "Per-strand physics in a compute shader: Verlet integration, spring towards the rest pose, gravity, 3D-noise wind, fixed 240 Hz step.",
+          "Geometry-shader fins on the silhouette to fill the gaps of edge-on shells (Lengyel et al., 2001).",
+          "Optimisations: de-duplicated index buffer (from 208,998 to 34,835 vertices), wind noise moved from fragment to compute."
+        ],
+        "addedForPortfolio": "The close-ups and the ball in the details section were captured with a capture mode added for this portfolio (colours differ from the original)."
+      },
+      "data": {
+        "gpuTimings": {
+          "hardware": "NVIDIA GeForce RTX 3060 Laptop GPU (WSL2, Mesa D3D12)",
+          "resolution": "1920x1080",
+          "method": "GL_TIME_ELAPSED per pass, mean of 240 frames",
+          "bunny": {
+            "vertices": 34835,
+            "indices": 208998,
+            "edges": 104499
+          },
+          "shells": [
+            {
+              "shells": 16,
+              "shells_ms": 2.42,
+              "physics_ms": 0.12,
+              "fins_ms": 0.27
+            },
+            {
+              "shells": 64,
+              "shells_ms": 8.08,
+              "physics_ms": 0.1,
+              "fins_ms": 0.24
+            },
+            {
+              "shells": 128,
+              "shells_ms": 21.68,
+              "physics_ms": 0.1,
+              "fins_ms": 0.25
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "handheld-ar-cad",
+      "priority": "main",
+      "year": 2026,
+      "stack": [
+        "TypeScript",
+        "Three.js",
+        "WebXR",
+        "WebGL 2"
+      ],
+      "repository": null,
+      "urls": {
+        "fr": "https://lance-leau.github.io/projets/handheld-ar-cad/",
+        "en": "https://lance-leau.github.io/en/projects/handheld-ar-cad/"
+      },
+      "fr": {
+        "title": "Dassault Systèmes : CAO en réalité augmentée",
+        "context": "Dassault Systèmes, Munich · stage de fin d’études (PFEE) · février 2026 à janvier 2027 · équipe internationale, en anglais",
+        "summary": "Projet de fin d’études avec Dassault Systèmes : poser, explorer et mesurer une maquette CAO en réalité augmentée, dans le navigateur d’un smartphone.",
+        "problem": "Une maquette CAO se manipule d’habitude à la souris, sur grand écran, avec un arbre de pièces. Le sujet : permettre de l’inspecter sur smartphone, dans la vraie pièce, au doigt (sélectionner, cacher, éclater, mesurer), sans application à installer et sans passer par l’arbre. Points d’avancement hebdomadaires avec Dassault Systèmes et tests utilisateurs réguliers.",
+        "contributions": [
+          "Application mobile de visualisation et de manipulation en temps réel de maquettes CAO complexes en réalité augmentée (WebXR, Three.js).",
+          "Sélection hiérarchique des pièces, interactions multi-touch et manipulation 3D en temps réel des assemblages.",
+          "Développement en équipe d’ingénieurs internationale, en anglais, avec Git."
+        ]
+      },
+      "en": {
+        "title": "Dassault Systèmes: CAD in augmented reality",
+        "context": "Dassault Systèmes, Munich · end-of-studies internship (PFEE) · February 2026 to January 2027 · international team, in English",
+        "summary": "End-of-studies project with Dassault Systèmes: place, explore and measure a CAD model in augmented reality, in a smartphone browser.",
+        "problem": "CAD models are usually handled with a mouse, on a large screen, through a part tree. The brief: inspect one on a smartphone, in the real room, by touch (select, hide, explode, measure), with no app to install and without the tree. Weekly reviews with Dassault Systèmes and regular user tests.",
+        "contributions": [
+          "A mobile app for real-time visualisation and manipulation of complex CAD models in augmented reality (WebXR, Three.js).",
+          "Hierarchical part selection, multi-touch interaction and real-time 3D manipulation of assemblies.",
+          "Development in a globally distributed engineering team, in English, with Git."
+        ]
+      },
+      "data": {
+        "picking": "GPU colour picking: each part rendered with a unique id colour into a 1x1-scissored off-screen target, one pixel read back; no per-triangle ray test on the CPU. Replaced Three.js raycasting, whose latency was noticeable on a 245,600-triangle model.",
+        "measurementCheck": "AR ruler read 50.0 cm against a 50 cm physical tape measure"
+      }
+    },
+    {
+      "slug": "cnrs-scientific-imaging",
+      "priority": "main",
+      "year": 2026,
+      "stack": [
+        "MATLAB",
+        "Traitement d’image",
+        "FFT",
+        "HDF5"
+      ],
+      "repository": null,
+      "urls": {
+        "fr": "https://lance-leau.github.io/projets/cnrs-scientific-imaging/",
+        "en": "https://lance-leau.github.io/en/projects/cnrs-scientific-imaging/"
+      },
+      "fr": {
+        "title": "CNRS : imagerie de la rétine par holographie Doppler",
+        "context": "Institut Langevin (CNRS / ESPCI Paris), avec l’hôpital des Quinze-Vingts · stage R&D de cinq mois, de septembre 2025 à janvier 2026",
+        "summary": "Stage R&D à l’Institut Langevin sur EyeFlow, la plateforme d’analyse quantitative du flux sanguin rétinien par holographie laser Doppler : recalage non rigide, analyse des flux, et une étape de calcul passée de 90 à 8 secondes.",
+        "problem": "L’holographie laser Doppler filme la rétine à très haute cadence et permet de mesurer le flux sanguin dans les vaisseaux, en clinique (hôpital des Quinze-Vingts). EyeFlow transforme ces données brutes en mesures quantitatives : vitesses, débit, pulsatilité des artères et des veines. Il fallait rendre ces analyses plus robustes et plus rapides, sur des vidéos de rétine qui bougent.",
+        "contributions": [
+          "Recalage d’images non rigide pour stabiliser les vidéos de rétine, développé puis intégré à la chaîne EyeFlow.",
+          "Analyse des flux : contributions aux analyses harmoniques et de Womersley, et à l’analyse des champs de déplacement ; outils d’analyse des données brutes du capteur (FFT, fichiers HDF5).",
+          "Profilage d’un goulot d’étranglement par hypothèses successives : une étape de calcul passe de 90 s à 8 s (−91 %).",
+          "Coauteur de deux communications présentées à Optica Digital Holography, et d’une publication en cours sur la forme du pouls artériel rétinien."
+        ],
+        "addedForPortfolio": "Visualisations : EyeFlow, Institut Langevin (eyeflow.org), utilisées avec autorisation."
+      },
+      "en": {
+        "title": "CNRS: retinal imaging with Doppler holography",
+        "context": "Institut Langevin (CNRS / ESPCI Paris), with the Quinze-Vingts Eye Hospital · five-month R&D internship, September 2025 to January 2026",
+        "summary": "R&D internship at Institut Langevin on EyeFlow, the platform that quantifies retinal blood flow from laser Doppler holography: non-rigid registration, flow analysis, and a processing step cut from 90 to 8 seconds.",
+        "problem": "Laser Doppler holography films the retina at very high frame rates and measures blood flow inside the vessels, in a clinical setting (Quinze-Vingts Eye Hospital). EyeFlow turns that raw data into quantitative measurements: velocities, volume rate, arterial and venous pulsatility. The analyses had to become more robust and faster, on retinal videos that move.",
+        "contributions": [
+          "Non-rigid image registration to stabilise retinal videos, developed then integrated into the EyeFlow pipeline.",
+          "Flow analysis: contributions to harmonic and Womersley-based analysis and to displacement-field analysis; analysis tooling for raw sensor data (FFT, HDF5 files).",
+          "Hypothesis-driven profiling of a bottleneck: one processing step went from 90 s to 8 s (−91%).",
+          "Co-author of two conference papers presented at Optica Digital Holography, and of an ongoing publication on retinal arterial pulse shape."
+        ],
+        "addedForPortfolio": "Visuals: EyeFlow, Institut Langevin (eyeflow.org), used with permission."
+      },
+      "data": {
+        "lab": "Institut Langevin (CNRS / ESPCI Paris, PSL), with the Quinze-Vingts National Eye Hospital",
+        "period": "September 2025 to January 2026 (five-month internship)",
+        "software": "EyeFlow, quantitative retinal blood-flow analysis from laser Doppler holography (eyeflow.org)",
+        "optimisation": {
+          "before_s": 90,
+          "after_s": 8,
+          "reduction_pct": 91
+        },
+        "publications": "Co-author of two conference papers presented at Optica Digital Holography; co-author of an ongoing publication on retinal arterial pulse-shape analysis"
+      }
+    },
+    {
+      "slug": "cuda-motion-detection",
+      "priority": "other",
+      "year": 2026,
+      "stack": [
+        "CUDA",
+        "C++",
+        "GStreamer",
+        "Nsight Systems",
+        "Nsight Compute"
+      ],
+      "repository": null,
+      "urls": {
+        "fr": "https://lance-leau.github.io/projets/cuda-motion-detection/",
+        "en": "https://lance-leau.github.io/en/projects/cuda-motion-detection/"
+      },
+      "fr": {
+        "title": "Détection de mouvement en CUDA",
+        "context": "Cours GPGPU, majeure IMAGE, EPITA · juin 2026 · équipe de 4",
+        "summary": "Plugin GStreamer de détection d’objets en mouvement, porté du CPU au GPU puis optimisé à partir de mesures Nsight : de 82,5 à 1 222 images par seconde.",
+        "problem": "Détecter en temps réel les objets en mouvement sur fond statique dans un flux vidéo GStreamer. L’algorithme est imposé (fond par reservoir sampling, morphologie, seuillage par hystérésis) ; l’enjeu est de le porter sur GPU et de l’optimiser en s’appuyant sur des mesures.",
+        "contributions": [
+          "Profilage avec Nsight Systems et Nsight Compute : un kernel concentre 66,5 % du temps GPU et il est limité par la mémoire (3,4 % de débit de calcul contre 58 % de débit mémoire).",
+          "Identification des goulots d’étranglement qui ont orienté les optimisations de l’équipe (passage AoS vers SoA pour des accès coalescents, work per thread), et participation à celles-ci.",
+          "Rédaction du rapport d’analyse des performances."
+        ],
+        "team": "En équipe avec Thomas Scheepers (version CPU et portage GPU), Erwan Le Grand et Alex Dreau (optimisations).",
+        "addedForPortfolio": "Vignette : die d’un GPU Nvidia Turing (TU116), photo Fritzchens Fritz, CC0."
+      },
+      "en": {
+        "title": "Motion detection in CUDA",
+        "context": "GPGPU course, IMAGE major, EPITA · June 2026 · team of 4",
+        "summary": "GStreamer plugin detecting moving objects, ported from CPU to GPU then optimised from Nsight measurements: from 82.5 to 1,222 frames per second.",
+        "problem": "Detect moving objects over a static background in a GStreamer video stream, in real time. The algorithm is given (reservoir-sampling background model, morphology, hysteresis thresholding); the challenge is porting it to the GPU and optimising it from measurements.",
+        "contributions": [
+          "Profiling with Nsight Systems and Nsight Compute: one kernel holds 66.5% of GPU time and is memory-bound (3.4% compute vs 58% memory throughput).",
+          "Bottleneck analysis that drove the team’s optimisations (AoS to SoA for coalesced access, work per thread), and participation in them.",
+          "Wrote the performance analysis report."
+        ],
+        "team": "Team: Thomas Scheepers (CPU version and GPU port), Erwan Le Grand and Alex Dreau (optimisations).",
+        "addedForPortfolio": "Thumbnail: Nvidia Turing GPU die (TU116), photo by Fritzchens Fritz, CC0."
+      },
+      "data": {
+        "hardware": "NVIDIA GeForce GTX 1650",
+        "metric": "Mean frames per second over the whole test video (GStreamer fpsdisplaysink, no display), 320x240",
+        "versions": [
+          {
+            "version": "CPU (baseline)",
+            "fps": 82.5
+          },
+          {
+            "version": "Naive GPU",
+            "fps": 927.8
+          },
+          {
+            "version": "+ shared memory",
+            "fps": 935.7
+          },
+          {
+            "version": "+ AoS → SoA",
+            "fps": 1194.2
+          },
+          {
+            "version": "+ work per thread",
+            "fps": 1222
+          }
+        ],
+        "nsightBaselineShare": {
+          "background_update_kernel": 66.5,
+          "erode_disk_kernel": 10.3,
+          "reconstruction_kernel": 9.7,
+          "dilate_disk_kernel": 9.6
+        }
+      }
+    },
+    {
+      "slug": "sdf-raymarcher",
+      "priority": "other",
+      "year": 2026,
+      "stack": [
+        "C++17",
+        "OpenMP",
+        "GLFW",
+        "SDF"
+      ],
+      "repository": "https://github.com/lance-leau/rayMarching",
+      "urls": {
+        "fr": "https://lance-leau.github.io/projets/sdf-raymarcher/",
+        "en": "https://lance-leau.github.io/en/projects/sdf-raymarcher/"
+      },
+      "fr": {
+        "title": "Ray marching SDF sur CPU",
+        "context": "Introduction à la synthèse d’images, EPITA · en binôme avec Thomas Scheepers",
+        "summary": "Modeleur 3D sans maillage : objets en fonctions de distance signée, opérations booléennes et unions lissées, rendu par ray marching sur CPU en temps réel.",
+        "problem": "Sculpter des formes 3D sans maillage : chaque objet est une fonction de distance signée (SDF), combinée aux autres par opérations booléennes ou union lissée, et la scène se modifie pendant le rendu. Le tout sur CPU, en temps réel, alors que le premier prototype tournait à 7 images par seconde.",
+        "contributions": [
+          "Ray marcher et outil de modélisation en C++17 réalisés en binôme : six primitives, CSG, union lissée cubique écrite à la main, textures triplanaires, aperçu en direct, import/export de scènes.",
+          "Optimisations : OpenMP sur la boucle de pixels, terminaison anticipée des rayons, anti-aliasing adaptatif (seuls les bords sont suréchantillonnés)."
+        ],
+        "addedForPortfolio": "L’animation ci-dessus est rendue hors ligne en 1280×720 par le moteur du projet, via un petit harnais ajouté pour le portfolio (le temps réel tourne en 320×180)."
+      },
+      "en": {
+        "title": "CPU SDF ray marching",
+        "context": "Introduction to image synthesis, EPITA · pair project with Thomas Scheepers",
+        "summary": "Mesh-free 3D modeller: objects as signed distance functions, boolean operations and smooth unions, ray-marched on the CPU in real time.",
+        "problem": "Sculpt 3D shapes without a mesh: every object is a signed distance function (SDF), combined with the others through boolean operations or a smooth union, and the scene can be edited while it renders. All on the CPU, in real time, when the first prototype ran at 7 frames per second.",
+        "contributions": [
+          "Ray marcher and modelling tool in C++17, built as a pair: six primitives, CSG, hand-derived cubic smooth union, triplanar textures, live preview, scene import/export.",
+          "Optimisations: OpenMP on the pixel loop, early ray termination, adaptive anti-aliasing (only edges are supersampled)."
+        ],
+        "addedForPortfolio": "The animation above is rendered offline at 1280×720 by the project’s engine, through a small harness added for the portfolio (real time runs at 320×180)."
+      },
+      "data": {
+        "cpuBenchmark": {
+          "hardware": "Intel Core i7-11800H (8 cores / 16 threads)",
+          "resolution": "320x180 (real-time internal resolution)",
+          "method": "mean wall time of render(), 6 frames (1 thread) or 40 frames (16 threads)",
+          "note": "The full 3x3 SSAA case is a comparison variant written for this benchmark, not a shipped version.",
+          "edgePixelsPct": 2.2,
+          "cases": [
+            {
+              "fr": "1 thread, sans AA",
+              "en": "1 thread, no AA",
+              "ms": 44.01
+            },
+            {
+              "fr": "16 threads, sans AA",
+              "en": "16 threads, no AA",
+              "ms": 13.93
+            },
+            {
+              "fr": "16 threads, SSAA 3×3 complet (comparaison)",
+              "en": "16 threads, full 3×3 SSAA (comparison)",
+              "ms": 90.89
+            },
+            {
+              "fr": "16 threads, AA adaptatif (livré)",
+              "en": "16 threads, adaptive AA (shipped)",
+              "ms": 17.35
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "campfire-particles",
+      "priority": "other",
+      "year": 2026,
+      "stack": [
+        "C++17",
+        "OpenGL 3.3",
+        "GLSL",
+        "GLFW"
+      ],
+      "repository": null,
+      "urls": {
+        "fr": "https://lance-leau.github.io/projets/campfire-particles/",
+        "en": "https://lance-leau.github.io/en/projects/campfire-particles/"
+      },
+      "fr": {
+        "title": "Feu de camp en particules",
+        "context": "EPITA · en binôme avec Thomas Scheepers",
+        "summary": "Scène OpenGL interactive : un feu de camp en temps réel fait de quatre systèmes de particules, qui éclaire dynamiquement la scène.",
+        "problem": "Rendre un feu crédible en temps réel avec des particules : flammes, fumée, braises et étincelles, chacune avec son comportement, qui éclairent la scène qui les entoure.",
+        "contributions": [
+          "Quatre systèmes de particules (flammes, fumée, braises, étincelles) simulés sur CPU : position d’origine, vitesse, durée de vie, âge ; position et âge envoyés au GPU dans un VBO.",
+          "Ordre de rendu et blending : décor opaque d’abord, puis fumée en alpha et feu en additif sans écriture de profondeur.",
+          "Lumière ponctuelle qui vacille (somme de trois sinusoïdes), Blinn-Phong et atténuation en inverse du carré sur le bois et le sol.",
+          "Import .obj, skybox, sol, brouillard, caméra libre."
+        ],
+        "addedForPortfolio": "Pour la vidéo, un mode capture (caméra fixe, pas de temps fixe) a été ajouté et un sommet manquant du sol a été corrigé."
+      },
+      "en": {
+        "title": "Particle campfire",
+        "context": "EPITA · pair project with Thomas Scheepers",
+        "summary": "Interactive OpenGL scene: a real-time campfire made of four particle systems that dynamically lights the scene.",
+        "problem": "Render a believable fire in real time with particles: flames, smoke, embers and sparks, each with its own behaviour, lighting the scene around them.",
+        "contributions": [
+          "Four particle systems (flames, smoke, embers, sparks) simulated on the CPU: origin, velocity, lifetime, age; position and age streamed to the GPU in a VBO.",
+          "Draw order and blending: opaque scene first, then alpha-blended smoke and additive fire with depth writes off.",
+          "Flickering point light (sum of three sine waves), Blinn-Phong and inverse-square falloff on the wood and floor.",
+          ".obj import, skybox, floor, fog, free camera."
+        ],
+        "addedForPortfolio": "For the video, a capture mode (fixed camera, fixed time step) was added and a missing floor vertex was fixed."
+      },
+      "data": {
+        "particleSystems": [
+          "fire",
+          "smoke",
+          "embers",
+          "sparks"
+        ]
+      }
+    },
+    {
+      "slug": "panorama-stitching",
+      "priority": "other",
+      "year": 2026,
+      "stack": [
+        "C++",
+        "Python",
+        "OpenCV",
+        "RANSAC"
+      ],
+      "repository": "https://github.com/lance-leau/panorama-stitching",
+      "urls": {
+        "fr": "https://lance-leau.github.io/projets/panorama-stitching/",
+        "en": "https://lance-leau.github.io/en/projects/panorama-stitching/"
+      },
+      "fr": {
+        "title": "Assemblage de panoramas",
+        "context": "EPITA · en binôme avec Thomas Scheepers",
+        "summary": "Assemblage automatique de photos en panorama : SIFT, appariement et homographie RANSAC codés à la main, prototype Python porté en C++.",
+        "problem": "Assembler automatiquement N photos qui se chevauchent en un seul panorama cohérent, sans intervention manuelle et sans que la déformation s’accumule d’une image à l’autre.",
+        "contributions": [
+          "Pipeline : détection SIFT, appariement codé à la main (ratio de Lowe < 0,75), homographie par DLT et RANSAC codé à la main (2 000 itérations, seuil de 4 px), projection et fusion.",
+          "Image de référence centrale : les homographies partent du centre vers l’extérieur pour limiter la déformation.",
+          "Prototype Python (OpenCV) puis version C++, avec évaluation quantitative et 32 tests unitaires."
+        ]
+      },
+      "en": {
+        "title": "Panorama stitching",
+        "context": "EPITA · pair project with Thomas Scheepers",
+        "summary": "Automatic photo-to-panorama stitching: SIFT, hand-written matching and RANSAC homography, Python prototype ported to C++.",
+        "problem": "Stitch N overlapping photos into one coherent panorama automatically, without manual input and without distortion piling up from one image to the next.",
+        "contributions": [
+          "Pipeline: SIFT detection, hand-written matching (Lowe ratio < 0.75), DLT homography with hand-written RANSAC (2,000 iterations, 4 px threshold), warping and blending.",
+          "Central reference image: homographies go from the centre outwards to limit distortion.",
+          "Python prototype (OpenCV) then a C++ version, with quantitative evaluation and 32 unit tests."
+        ]
+      },
+      "data": {
+        "speedupCppVsPython": {
+          "pair_s": [
+            1.89,
+            1.37
+          ],
+          "fiveImages_s": [
+            5.42,
+            2.15
+          ]
+        },
+        "rmse_px": 0.86,
+        "ssim": 0.898,
+        "unitTests": 32
+      }
+    }
+  ],
+  "otherProjects": []
+}

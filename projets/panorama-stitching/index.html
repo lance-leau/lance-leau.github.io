@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Assemblage de panoramas, Lancelot Doucet</title>
+<meta name="description" content="Assemblage automatique de photos en panorama : SIFT, appariement et homographie RANSAC codés à la main, prototype Python porté en C++.">
+<meta name="author" content="Lancelot Doucet">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://lance-leau.github.io/projets/panorama-stitching/">
+<link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/projets/panorama-stitching/">
+<link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/projects/panorama-stitching/">
+<link rel="alternate" hreflang="x-default" href="https://lance-leau.github.io/projets/panorama-stitching/">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+<link rel="alternate" type="application/json" title="Projects data" href="/projects.json">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Assemblage de panoramas, Lancelot Doucet">
+<meta property="og:description" content="Assemblage automatique de photos en panorama : SIFT, appariement et homographie RANSAC codés à la main, prototype Python porté en C++.">
+<meta property="og:url" content="https://lance-leau.github.io/projets/panorama-stitching/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://lance-leau.github.io/media/panorama/result-1251.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<link rel="stylesheet" href="/css/main.css">
+<script type="module" src="/js/main.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://lance-leau.github.io/projets/panorama-stitching/","name":"Assemblage de panoramas","headline":"Assemblage de panoramas","description":"Assemblage automatique de photos en panorama : SIFT, appariement et homographie RANSAC codés à la main, prototype Python porté en C++.","url":"https://lance-leau.github.io/projets/panorama-stitching/","inLanguage":"fr","dateCreated":"2026","author":{"@id":"https://lance-leau.github.io/#person","@type":"Person","name":"Lancelot Doucet"},"keywords":"C++, Python, OpenCV, RANSAC","codeRepository":"https://github.com/lance-leau/panorama-stitching","image":"https://lance-leau.github.io/media/panorama/result-1251.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lancelot Doucet","item":"https://lance-leau.github.io/"},{"@type":"ListItem","position":2,"name":"Assemblage de panoramas","item":"https://lance-leau.github.io/projets/panorama-stitching/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="lang-banner" hidden lang="en"><p>This site is in French. <a href="/en/projects/panorama-stitching/" hreflang="en-US">Read it in English</a></p><button type="button" class="lang-banner__x" aria-label="Close">×</button></div>
+<header class="site-header wrap">
+  <a class="brand" href="/">Lancelot Doucet</a>
+  <nav class="links" aria-label="Liens"><a href="https://github.com/lance-leau" rel="me">GitHub</a><a href="https://www.linkedin.com/in/lancelot-doucet" rel="me">LinkedIn</a><a href="mailto:lancelot.dou7@gmail.com">Email</a><a class="lang" href="/en/projects/panorama-stitching/" hreflang="en-US" lang="en">English</a></nav>
+</header>
+<main id="main">
+
+<article class="page">
+  <header class="wrap page__head">
+    <h1>Assemblage de panoramas</h1>
+    <p class="meta">EPITA, en binôme avec Thomas Scheepers</p>
+  </header>
+  <div class="page__hero"><div class="stage"><picture>
+    <source type="image/webp" srcset="/media/panorama/result-1251.webp 1251w" sizes="100vw">
+    <img class="" src="/media/panorama/result-1251.jpg" srcset="/media/panorama/result-1251.jpg 1251w" sizes="100vw"
+      width="1251" height="786" alt="Panorama d’une rue en bord de mer assemblé à partir de plusieurs photos" fetchpriority="high" decoding="async">
+  </picture></div></div>
+  <div class="wrap prose">
+    <section><h2>Le problème</h2><p>Assembler automatiquement N photos qui se chevauchent en un seul panorama cohérent, sans intervention manuelle et sans que la déformation s’accumule d’une image à l’autre.</p></section>
+    <section><h2>Mes contributions</h2><ul><li>Pipeline : détection SIFT, appariement codé à la main (ratio de Lowe < 0,75), homographie par DLT et RANSAC codé à la main (2 000 itérations, seuil de 4 px), projection et fusion.</li><li>Image de référence centrale : les homographies partent du centre vers l’extérieur pour limiter la déformation.</li><li>Prototype Python (OpenCV) puis version C++, avec évaluation quantitative et 32 tests unitaires.</li></ul></section>
+    <section><h2>Résultats</h2>
+<div class="table-wrap">
+  <table class="data">
+    <caption>Temps d’assemblage, Python (OpenCV) contre C++</caption>
+    <thead><tr><th scope="col" class="">Cas</th><th scope="col" class="r">Python</th><th scope="col" class="r">C++</th><th scope="col" class="r">Gain</th></tr></thead>
+    <tbody>
+      <tr class=""><th scope="row">Une paire d’images</th><td class="r">1,89 s</td><td class="r">1,37 s</td><td class="r">×1,4</td></tr><tr class="hl"><th scope="row">5 images</th><td class="r">5,42 s</td><td class="r">2,15 s</td><td class="r">×2,5</td></tr>
+    </tbody>
+  </table>
+  <p class="table-note">Qualité : erreur de reprojection de 0,86 px sur les inliers RANSAC, SSIM de 0,898 dans les zones de recouvrement.</p>
+</div></section>
+    
+    <section class="aside">
+      <p><span>Technologies</span>C++, Python, OpenCV, RANSAC</p>
+      <p><span>Code</span><a href="https://github.com/lance-leau/panorama-stitching">github.com/lance-leau/panorama-stitching</a></p>
+      
+    </section>
+    <a class="next" href="/projets/deferred-pbr-engine/"><span>Projet suivant</span>Moteur de rendu PBR différé</a>
+  </div>
+</article>
+</main>
+<footer class="site-footer wrap">
+  <p>Lancelot Doucet, 2026</p>
+  <p><a href="mailto:lancelot.dou7@gmail.com">lancelot.dou7@gmail.com</a></p>
+</footer>
+</body>
+</html>

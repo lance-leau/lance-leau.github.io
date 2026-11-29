@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motion detection in CUDA, Lancelot Doucet</title>
+<meta name="description" content="GStreamer plugin detecting moving objects, ported from CPU to GPU then optimised from Nsight measurements: from 82.5 to 1,222 frames per second.">
+<meta name="author" content="Lancelot Doucet">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://lance-leau.github.io/en/projects/cuda-motion-detection/">
+<link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/projects/cuda-motion-detection/">
+<link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/projets/cuda-motion-detection/">
+<link rel="alternate" hreflang="x-default" href="https://lance-leau.github.io/projets/cuda-motion-detection/">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+<link rel="alternate" type="application/json" title="Projects data" href="/projects.json">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Motion detection in CUDA, Lancelot Doucet">
+<meta property="og:description" content="GStreamer plugin detecting moving objects, ported from CPU to GPU then optimised from Nsight measurements: from 82.5 to 1,222 frames per second.">
+<meta property="og:url" content="https://lance-leau.github.io/en/projects/cuda-motion-detection/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://lance-leau.github.io/media/gpgpu/die-900.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<link rel="stylesheet" href="/css/main.css">
+<script type="module" src="/js/main.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","@id":"https://lance-leau.github.io/en/projects/cuda-motion-detection/","name":"Motion detection in CUDA","headline":"Motion detection in CUDA","description":"GStreamer plugin detecting moving objects, ported from CPU to GPU then optimised from Nsight measurements: from 82.5 to 1,222 frames per second.","url":"https://lance-leau.github.io/en/projects/cuda-motion-detection/","inLanguage":"en-US","dateCreated":"2026","author":{"@id":"https://lance-leau.github.io/#person","@type":"Person","name":"Lancelot Doucet"},"keywords":"CUDA, C++, GStreamer, Nsight Systems, Nsight Compute","image":"https://lance-leau.github.io/media/gpgpu/die-900.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lancelot Doucet","item":"https://lance-leau.github.io/en/"},{"@type":"ListItem","position":2,"name":"Motion detection in CUDA","item":"https://lance-leau.github.io/en/projects/cuda-motion-detection/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header wrap">
+  <a class="brand" href="/en/">Lancelot Doucet</a>
+  <nav class="links" aria-label="Links"><a href="https://github.com/lance-leau" rel="me">GitHub</a><a href="https://www.linkedin.com/in/lancelot-doucet" rel="me">LinkedIn</a><a href="mailto:lancelot.dou7@gmail.com">Email</a><a class="lang" href="/projets/cuda-motion-detection/" hreflang="fr" lang="fr">Français</a></nav>
+</header>
+<main id="main">
+
+<article class="page">
+  <header class="wrap page__head">
+    <h1>Motion detection in CUDA</h1>
+    <p class="meta">GPGPU course, IMAGE major, EPITA, June 2026, team of 4</p>
+  </header>
+  <div class="page__hero"><div class="stage stage--split">
+    <video class="cover-img" muted loop playsinline autoplay preload="auto"
+      poster="/media/gpgpu/demo-poster.jpg" width="640" height="480" aria-label="Plugin demo on a highway video: every moving vehicle is covered by a red mask, frame by frame.">
+      <source src="/media/gpgpu/demo.mp4" type="video/mp4">
+    </video>
+    <p class="sr-only">Plugin demo on a highway video: every moving vehicle is covered by a red mask, frame by frame.</p>
+    <div class="hero-stat">
+      <p class="mono hero-stat__k">Frames per second · 320×240 · GTX 1650</p>
+      <p class="hero-stat__from">82.5 <span>CPU</span></p>
+      <p class="hero-stat__to">1,222 <span>GPU</span></p>
+      <p class="hero-stat__x">14.8×</p>
+    </div>
+  </div></div>
+  <div class="wrap prose">
+    <section><h2>The problem</h2><p>Detect moving objects over a static background in a GStreamer video stream, in real time. The algorithm is given (reservoir-sampling background model, morphology, hysteresis thresholding); the challenge is porting it to the GPU and optimising it from measurements.</p></section>
+    <section><h2>My contributions</h2><ul><li>Profiling with Nsight Systems and Nsight Compute: one kernel holds 66.5% of GPU time and is memory-bound (3.4% compute vs 58% memory throughput).</li><li>Bottleneck analysis that drove the team’s optimisations (AoS to SoA for coalesced access, work per thread), and participation in them.</li><li>Wrote the performance analysis report.</li></ul><p class="small">Team: Thomas Scheepers (CPU version and GPU port), Erwan Le Grand and Alex Dreau (optimisations).</p></section>
+    <section><h2>Results</h2><div class="donuts"><figure class="donut"><picture>
+    <source type="image/webp" srcset="/media/gpgpu/donut-naive-900.webp 900w" sizes="(max-width: 640px) 100vw, 420px">
+    <img class="" src="/media/gpgpu/donut-naive-900.jpg" srcset="/media/gpgpu/donut-naive-900.jpg 900w" sizes="(max-width: 640px) 100vw, 420px"
+      width="900" height="593" alt="GPU time per kernel, naive version: background_update 66.5%, erode_disk 10.3%, reconstruction 9.7%, dilate_disk 9.6%" loading="lazy" decoding="async">
+  </picture><figcaption>Naive version: one kernel takes 66.5% of GPU time.</figcaption></figure><figure class="donut"><picture>
+    <source type="image/webp" srcset="/media/gpgpu/donut-soa-900.webp 900w" sizes="(max-width: 640px) 100vw, 420px">
+    <img class="" src="/media/gpgpu/donut-soa-900.jpg" srcset="/media/gpgpu/donut-soa-900.jpg 900w" sizes="(max-width: 640px) 100vw, 420px"
+      width="900" height="593" alt="Breakdown after SoA: background_update 65.7%, other kernels around 10.4% each" loading="lazy" decoding="async">
+  </picture><figcaption>After SoA: the kernel is 2.7 times faster but still dominant.</figcaption></figure><figure class="donut"><picture>
+    <source type="image/webp" srcset="/media/gpgpu/donut-wpt-900.webp 900w" sizes="(max-width: 640px) 100vw, 420px">
+    <img class="" src="/media/gpgpu/donut-wpt-900.jpg" srcset="/media/gpgpu/donut-wpt-900.jpg 900w" sizes="(max-width: 640px) 100vw, 420px"
+      width="900" height="593" alt="Breakdown after work per thread: background_update 61.8%, erode 11.5%, reconstruction 3.4%, dilate 11.7%, other 11.6%" loading="lazy" decoding="async">
+  </picture><figcaption>After work per thread: 61.8%.</figcaption></figure></div>
+    
+<div class="table-wrap">
+  <table class="data">
+    <caption>Frames per second on the test video (320×240, GTX 1650)</caption>
+    <thead><tr><th scope="col" class="">Version</th><th scope="col" class="r">FPS</th><th scope="col" class="r">vs CPU</th></tr></thead>
+    <tbody>
+      <tr class=""><th scope="row">CPU (baseline)</th><td class="r">82.5</td><td class="r"></td></tr><tr class=""><th scope="row">Naive GPU</th><td class="r">927.8</td><td class="r">×11.2</td></tr><tr class=""><th scope="row">+ shared memory</th><td class="r">935.7</td><td class="r">×11.3</td></tr><tr class=""><th scope="row">+ AoS → SoA</th><td class="r">1,194.2</td><td class="r">×14.5</td></tr><tr class="hl"><th scope="row">+ work per thread</th><td class="r">1,222.0</td><td class="r">×14.8</td></tr>
+    </tbody>
+  </table>
+  <p class="table-note">Team measurements (project report). AoS to SoA is the main win: −62% on the most expensive kernel (from 277.4 to 104.3 µs per frame). At 640×480 the gain reaches 18.5×.</p>
+</div></section>
+    <section><details class="deep"><summary>Technical details</summary><div class="deep__body">
+      <ol>
+        <li><strong>Background</strong>: per-pixel <em>weighted reservoir sampling</em> (K = 4), difference score fused into the same kernel.</li>
+        <li>Morphological <strong>opening</strong> (radius-3 disc), then <strong>hysteresis</strong> (15 / 30) by iterative reconstruction relaunched while a <code>has_changed</code> flag is set.</li>
+        <li><strong>Closing</strong> (radius 2, added to the brief) and red mask. One thread per pixel, 16×16 blocks.</li>
+      </ol>
+      <figure class="donut donut--single"><picture>
+    <source type="image/webp" srcset="/media/gpgpu/donut-transfers-900.webp 900w" sizes="420px">
+    <img class="" src="/media/gpgpu/donut-transfers-900.jpg" srcset="/media/gpgpu/donut-transfers-900.jpg 900w" sizes="420px"
+      width="540" height="337" alt="Memory transfer time: Device to Host 62.0%, Host to Device 35.9%, memset 2.1%" loading="lazy" decoding="async">
+  </picture><figcaption>Memory transfers: 62% of the time goes to Device to Host copies.</figcaption></figure>
+      <p>AoS to SoA: the background state was an 80-byte struct per pixel; a warp reading a 4-byte field touched 27 memory sectors, versus 2.7 with one array per field. Transfers remain fragmented (17,468 copies for 1,700 frames): next step, pinned memory and CUDA streams.</p></div></details></section>
+    <section class="aside">
+      <p><span>Technologies</span>CUDA, C++, GStreamer, Nsight Systems, Nsight Compute</p>
+      <p><span>Code</span>Private code</p>
+      <p class="small">Thumbnail: Nvidia Turing GPU die (TU116), photo by Fritzchens Fritz, CC0.</p>
+    </section>
+    <a class="next" href="/en/projects/sdf-raymarcher/"><span>Next project</span>CPU SDF ray marching</a>
+  </div>
+</article>
+</main>
+<footer class="site-footer wrap">
+  <p>Lancelot Doucet, 2026</p>
+  <p><a href="mailto:lancelot.dou7@gmail.com">lancelot.dou7@gmail.com</a></p>
+</footer>
+</body>
+</html>

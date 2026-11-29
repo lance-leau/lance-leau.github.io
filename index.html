@@ -1,70 +1,164 @@
-<!DOCTYPE html>
-<html lang="en">
-<html>
-    <head>
-        <!--This is to give a name to the tab-->
-        <title>Lance-Leau</title>
-        <!--Tell the sricpt to look at the css file for the style-->
-        <link rel="stylesheet" type="text/css" href="./Code/css/style.css">
-        <link rel="stylesheet" type="text/css" href="./Code/css/slideShow.css">
-        <!--import the razer font-->
-        <link href="https://fonts.googleapis.com/css2?family=Titillium+Web&display=swap" rel="stylesheet">
-        <link rel="icon" type="image/x-icon" href="./Images/logo.png">
-        
-    </head>
-    <body class = "center" style="background-color:#000000">
-        <!--this is the header-->
-        <div class="header">
-            <div class="inner_header">
-                <ul class="navigation">
-                    <a href="./index.html"><li>Home</li></a>
-                    <a href="./Code/html/about.html"><li>About</li></a>
-                    <a><li>Report</li></a>
-                    <a href="./Code/html/links.html"><li>Links</li></a>
-                    <a href="./Code/html/Presentation.html"><li>Media</li></a>
-                </ul>
-                <a href="https://lance-leau.github.io/index.html"><div class="logo"></div></a>
-            </div>
-            <div class="separatorLine" style="background-color:#47E10C"></div>
-        </div>
-        <!--this is the body-->
-        <h1 class = standard-title>EPIC 3D WIRE-FRAME RENDERER</h1>
-        <p class = "standard-subtitle">BY LANCELOT DOUCET</p>
-        <div>
-            <!--this is the image slide-->
-            <div class="slidershow middle" style="margin-top: 150px;">
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lancelot Doucet, Ingénieur en informatique graphique et imagerie</title>
+<meta name="description" content="Lancelot Doucet, élève ingénieur EPITA (majeure IMAGE, 2027) : rendu temps réel OpenGL / PBR, calcul GPU CUDA, réalité augmentée WebXR avec Dassault Systèmes, imagerie scientifique au CNRS. Projets avec mesures de performance.">
+<meta name="author" content="Lancelot Doucet">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://lance-leau.github.io/">
+<link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/">
+<link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://lance-leau.github.io/">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+<link rel="alternate" type="application/json" title="Projects data" href="/projects.json">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Lancelot Doucet, Ingénieur en informatique graphique et imagerie">
+<meta property="og:description" content="Lancelot Doucet, élève ingénieur EPITA (majeure IMAGE, 2027) : rendu temps réel OpenGL / PBR, calcul GPU CUDA, réalité augmentée WebXR avec Dassault Systèmes, imagerie scientifique au CNRS. Projets avec mesures de performance.">
+<meta property="og:url" content="https://lance-leau.github.io/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://lance-leau.github.io/media/om3d/helmet-1280.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
-                <div class="slides">
-                    <input type="radio" name="r" id="r1" checked>
-                    <input type="radio" name="r" id="r2">
-                    <input type="radio" name="r" id="r3">
-                    <input type="radio" name="r" id="r4">
-                    <input type="radio" name="r" id="r5">
-                    <div class="slide s1">
-                        <img src="./Images/pyramid.png" alt="">
-                    </div>
-                    <div class="slide">
-                        <img src="./Images/sphere.png" alt="">
-                    </div>
-                    <div class="slide">
-                        <img src="./Images/cube.png" alt="">
-                    </div>
-                    <div class="slide">
-                        <img src="./Images/brick.png" alt="">
-                    </div>
-                    <div class="slide">
-                        <img src="./Images/diyShape.png" alt="">
-                    </div>
-                </div>
-            
-                    <div class="imageNavigation">
-                        <label for="r1" class="bar"></label>
-                        <label for="r2" class="bar"></label>
-                        <label for="r3" class="bar"></label>
-                        <label for="r4" class="bar"></label>
-                        <label for="r5" class="bar"></label>
-                    </div>
-            </div>
+<link rel="stylesheet" href="/css/main.css">
+<script type="module" src="/js/main.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://lance-leau.github.io/","inLanguage":"fr","name":"Lancelot Doucet, Ingénieur en informatique graphique et imagerie","description":"Lancelot Doucet, élève ingénieur EPITA (majeure IMAGE, 2027) : rendu temps réel OpenGL / PBR, calcul GPU CUDA, réalité augmentée WebXR avec Dassault Systèmes, imagerie scientifique au CNRS. Projets avec mesures de performance.","dateModified":"2026-11-29","mainEntity":{"@type":"Person","@id":"https://lance-leau.github.io/#person","name":"Lancelot Doucet","givenName":"Lancelot","familyName":"Doucet","jobTitle":"Ingénieur en informatique graphique et imagerie","url":"https://lance-leau.github.io/","sameAs":["https://github.com/lance-leau","https://www.linkedin.com/in/lancelot-doucet"],"email":"mailto:lancelot.dou7@gmail.com","alumniOf":{"@type":"CollegeOrUniversity","name":"EPITA","url":"https://www.epita.fr"},"knowsAbout":["Computer graphics","Real-time rendering","Physically based rendering","OpenGL","GLSL","CUDA","GPGPU","WebXR","Three.js","Scientific imaging","Image processing","MATLAB","C++","Performance optimization"]},"hasPart":[{"@type":"CreativeWork","name":"Moteur de rendu PBR différé","url":"https://lance-leau.github.io/projets/deferred-pbr-engine/","description":"Moteur de rendu temps réel en C++ / OpenGL 4.5 : rendu différé, matériaux PBR (Cook-Torrance GGX), éclairage par l’environnement, ombres et volumes de lumière."},{"@type":"CreativeWork","name":"Fourrure temps réel","url":"https://lance-leau.github.io/projets/realtime-fur/","description":"Fourrure temps réel par shell texturing sur le lapin de Stanford : 64 couches instanciées, physique des mèches en compute shader et fins de silhouette en geometry shader."},{"@type":"CreativeWork","name":"Dassault Systèmes : CAO en réalité augmentée","url":"https://lance-leau.github.io/projets/handheld-ar-cad/","description":"Projet de fin d’études avec Dassault Systèmes : poser, explorer et mesurer une maquette CAO en réalité augmentée, dans le navigateur d’un smartphone."},{"@type":"CreativeWork","name":"CNRS : imagerie de la rétine par holographie Doppler","url":"https://lance-leau.github.io/projets/cnrs-scientific-imaging/","description":"Stage R&D à l’Institut Langevin sur EyeFlow, la plateforme d’analyse quantitative du flux sanguin rétinien par holographie laser Doppler : recalage non rigide, analyse des flux, et une étape de calcul passée de 90 à 8 secondes."},{"@type":"CreativeWork","name":"Détection de mouvement en CUDA","url":"https://lance-leau.github.io/projets/cuda-motion-detection/","description":"Plugin GStreamer de détection d’objets en mouvement, porté du CPU au GPU puis optimisé à partir de mesures Nsight : de 82,5 à 1 222 images par seconde."},{"@type":"CreativeWork","name":"Ray marching SDF sur CPU","url":"https://lance-leau.github.io/projets/sdf-raymarcher/","description":"Modeleur 3D sans maillage : objets en fonctions de distance signée, opérations booléennes et unions lissées, rendu par ray marching sur CPU en temps réel."},{"@type":"CreativeWork","name":"Feu de camp en particules","url":"https://lance-leau.github.io/projets/campfire-particles/","description":"Scène OpenGL interactive : un feu de camp en temps réel fait de quatre systèmes de particules, qui éclaire dynamiquement la scène."},{"@type":"CreativeWork","name":"Assemblage de panoramas","url":"https://lance-leau.github.io/projets/panorama-stitching/","description":"Assemblage automatique de photos en panorama : SIFT, appariement et homographie RANSAC codés à la main, prototype Python porté en C++."}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="lang-banner" hidden lang="en"><p>This site is in French. <a href="/en/" hreflang="en-US">Read it in English</a></p><button type="button" class="lang-banner__x" aria-label="Close">×</button></div>
+<header class="site-header wrap">
+  <a class="brand" href="/">Lancelot Doucet</a>
+  <nav class="links" aria-label="Liens"><a href="https://github.com/lance-leau" rel="me">GitHub</a><a href="https://www.linkedin.com/in/lancelot-doucet" rel="me">LinkedIn</a><a href="mailto:lancelot.dou7@gmail.com">Email</a><a class="lang" href="/en/" hreflang="en-US" lang="en">English</a></nav>
+</header>
+<main id="main">
+
+<section class="wrap intro">
+  <h1>Lancelot Doucet<span>Programmeur graphique</span></h1>
+  <p>Rendu temps réel, GPU, imagerie. EPITA, majeure IMAGE, 2027. Passé par Dassault Systèmes et l’Institut Langevin (CNRS).</p>
+  <p>Disponible pour un stage ingénieur de six mois en 2027.</p>
+</section>
+<section class="reel" aria-label="Showreel">
+  <video class="" muted loop playsinline autoplay preload="auto"
+      poster="/media/reel-poster.jpg" width="1024" height="576" aria-label="Extraits : fourrure temps réel, moteur PBR, réalité augmentée chez Dassault Systèmes, holographie Doppler au CNRS, feu de particules, ray marching SDF.">
+      <source src="/media/reel.mp4" type="video/mp4">
+    </video>
+    <p class="sr-only">Extraits : fourrure temps réel, moteur PBR, réalité augmentée chez Dassault Systèmes, holographie Doppler au CNRS, feu de particules, ray marching SDF.</p>
+</section>
+<section class="wrap" aria-labelledby="sel">
+  <h2 class="section-title" id="sel">Projets</h2>
+  <div class="works"><article class="work">
+      <a href="/projets/deferred-pbr-engine/">
+        <div class="work__media"><video class="" muted loop playsinline preload="none" data-lazy
+      poster="/media/om3d/turntable-thumb-poster.jpg" width="720" height="405" aria-label="Moteur de rendu temps réel en C++ / OpenGL 4.5 : rendu différé, matériaux PBR (Cook-Torrance GGX), éclairage par l’environnement, ombres et volumes de lumière.">
+      <source src="/media/om3d/turntable-thumb.mp4" type="video/mp4">
+    </video>
+    <p class="sr-only">Moteur de rendu temps réel en C++ / OpenGL 4.5 : rendu différé, matériaux PBR (Cook-Torrance GGX), éclairage par l’environnement, ombres et volumes de lumière.</p></div>
+        <div class="work__text">
+          <h3>Moteur de rendu PBR différé</h3>
+          <p>Rendu différé, PBR et éclairage par l’environnement en OpenGL 4.5. Trois fois plus rapide que le forward à 1 024 lumières.</p>
         </div>
-    </body>
+      </a>
+    </article><article class="work">
+      <a href="/projets/realtime-fur/">
+        <div class="work__media"><video class="" muted loop playsinline preload="none" data-lazy
+      poster="/media/fur/openglapin-thumb-poster.jpg" width="720" height="450" aria-label="Fourrure temps réel par shell texturing sur le lapin de Stanford : 64 couches instanciées, physique des mèches en compute shader et fins de silhouette en geometry shader.">
+      <source src="/media/fur/openglapin-thumb.mp4" type="video/mp4">
+    </video>
+    <p class="sr-only">Fourrure temps réel par shell texturing sur le lapin de Stanford : 64 couches instanciées, physique des mèches en compute shader et fins de silhouette en geometry shader.</p></div>
+        <div class="work__text">
+          <h3>Fourrure temps réel</h3>
+          <p>Shell texturing sur le lapin de Stanford, 34 835 mèches simulées en compute shader.</p>
+        </div>
+      </a>
+    </article><article class="work">
+      <a href="/projets/handheld-ar-cad/">
+        <div class="work__media"><div class="card-phones"><div class="phone"><div class="phone__screen"><video class="" muted loop playsinline preload="none" data-lazy
+      poster="/media/pfee/exploded-poster.jpg" width="480" height="1014" aria-label="Projet de fin d’études avec Dassault Systèmes : poser, explorer et mesurer une maquette CAO en réalité augmentée, dans le navigateur d’un smartphone.">
+      <source src="/media/pfee/exploded.mp4" type="video/mp4">
+    </video>
+    <p class="sr-only">Projet de fin d’études avec Dassault Systèmes : poser, explorer et mesurer une maquette CAO en réalité augmentée, dans le navigateur d’un smartphone.</p></div></div><div class="phone"><div class="phone__screen"><video class="" muted loop playsinline preload="none" data-lazy
+      poster="/media/pfee/measure-poster.jpg" width="540" height="1140" aria-label="Projet de fin d’études avec Dassault Systèmes : poser, explorer et mesurer une maquette CAO en réalité augmentée, dans le navigateur d’un smartphone.">
+      <source src="/media/pfee/measure.mp4" type="video/mp4">
+    </video>
+    <p class="sr-only">Projet de fin d’études avec Dassault Systèmes : poser, explorer et mesurer une maquette CAO en réalité augmentée, dans le navigateur d’un smartphone.</p></div></div></div></div>
+        <div class="work__text">
+          <h3>Dassault Systèmes : CAO en réalité augmentée</h3>
+          <p>Stage de fin d’études à Munich. Inspecter des maquettes CAO en réalité augmentée, depuis le navigateur du téléphone.</p>
+        </div>
+      </a>
+    </article><article class="work">
+      <a href="/projets/cnrs-scientific-imaging/">
+        <div class="work__media"><video class="" muted loop playsinline preload="none" data-lazy
+      poster="/media/cnrs/vessels-thumb-poster.jpg" width="720" height="450" aria-label="Stage R&amp;D à l’Institut Langevin sur EyeFlow, la plateforme d’analyse quantitative du flux sanguin rétinien par holographie laser Doppler : recalage non rigide, analyse des flux, et une étape de calcul passée de 90 à 8 secondes.">
+      <source src="/media/cnrs/vessels-thumb.mp4" type="video/mp4">
+    </video>
+    <p class="sr-only">Stage R&amp;D à l’Institut Langevin sur EyeFlow, la plateforme d’analyse quantitative du flux sanguin rétinien par holographie laser Doppler : recalage non rigide, analyse des flux, et une étape de calcul passée de 90 à 8 secondes.</p></div>
+        <div class="work__text">
+          <h3>CNRS : imagerie de la rétine par holographie Doppler</h3>
+          <p>Analyse du flux sanguin de la rétine. Une étape de calcul passée de 90 à 8 secondes.</p>
+        </div>
+      </a>
+    </article></div>
+</section>
+<section class="wrap" aria-labelledby="oth">
+  <h2 class="section-title" id="oth">Et aussi</h2>
+  <div class="works works--small"><article class="work work--small">
+      <a href="/projets/cuda-motion-detection/">
+        <div class="work__media"><picture>
+    <source type="image/webp" srcset="/media/gpgpu/die-900.webp 900w" sizes="(max-width: 720px) 100vw, 540px">
+    <img class="" src="/media/gpgpu/die-900.jpg" srcset="/media/gpgpu/die-900.jpg 900w" sizes="(max-width: 720px) 100vw, 540px"
+      width="900" height="900" alt="Plugin GStreamer de détection d’objets en mouvement, porté du CPU au GPU puis optimisé à partir de mesures Nsight : de 82,5 à 1 222 images par seconde." loading="lazy" decoding="async">
+  </picture></div>
+        <div class="work__text">
+          <h3>Détection de mouvement en CUDA</h3>
+          <p>Plugin GStreamer porté en CUDA et optimisé au profiler. De 82 à 1 222 images par seconde.</p>
+        </div>
+      </a>
+    </article><article class="work work--small">
+      <a href="/projets/sdf-raymarcher/">
+        <div class="work__media"><video class="" muted loop playsinline preload="none" data-lazy
+      poster="/media/raymarch/anim-thumb-poster.jpg" width="720" height="405" aria-label="Modeleur 3D sans maillage : objets en fonctions de distance signée, opérations booléennes et unions lissées, rendu par ray marching sur CPU en temps réel.">
+      <source src="/media/raymarch/anim-thumb.mp4" type="video/mp4">
+    </video>
+    <p class="sr-only">Modeleur 3D sans maillage : objets en fonctions de distance signée, opérations booléennes et unions lissées, rendu par ray marching sur CPU en temps réel.</p></div>
+        <div class="work__text">
+          <h3>Ray marching SDF sur CPU</h3>
+          <p>Modeleur 3D sans maillage, rendu sur CPU. De 7 à 58 images par seconde avec OpenMP.</p>
+        </div>
+      </a>
+    </article><article class="work work--small">
+      <a href="/projets/campfire-particles/">
+        <div class="work__media"><video class="" muted loop playsinline preload="none" data-lazy
+      poster="/media/fire/fire-thumb-poster.jpg" width="720" height="405" aria-label="Scène OpenGL interactive : un feu de camp en temps réel fait de quatre systèmes de particules, qui éclaire dynamiquement la scène.">
+      <source src="/media/fire/fire-thumb.mp4" type="video/mp4">
+    </video>
+    <p class="sr-only">Scène OpenGL interactive : un feu de camp en temps réel fait de quatre systèmes de particules, qui éclaire dynamiquement la scène.</p></div>
+        <div class="work__text">
+          <h3>Feu de camp en particules</h3>
+          <p>Quatre systèmes de particules et une lumière qui vacille, en OpenGL.</p>
+        </div>
+      </a>
+    </article><article class="work work--small">
+      <a href="/projets/panorama-stitching/">
+        <div class="work__media"><picture>
+    <source type="image/webp" srcset="/media/panorama/result-1251.webp 1251w" sizes="(max-width: 720px) 100vw, 540px">
+    <img class="" src="/media/panorama/result-1251.jpg" srcset="/media/panorama/result-1251.jpg 1251w" sizes="(max-width: 720px) 100vw, 540px"
+      width="1251" height="786" alt="Assemblage automatique de photos en panorama : SIFT, appariement et homographie RANSAC codés à la main, prototype Python porté en C++." loading="lazy" decoding="async">
+  </picture></div>
+        <div class="work__text">
+          <h3>Assemblage de panoramas</h3>
+          <p>Appariement et RANSAC écrits à la main. La version C++ va 2,5 fois plus vite que le prototype Python.</p>
+        </div>
+      </a>
+    </article></div>
+</section>
+</main>
+<footer class="site-footer wrap">
+  <p>Lancelot Doucet, 2026</p>
+  <p><a href="mailto:lancelot.dou7@gmail.com">lancelot.dou7@gmail.com</a></p>
+</footer>
+</body>
 </html>

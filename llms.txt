@@ -1,0 +1,27 @@
+# Lancelot Doucet
+
+> Graphics & Imaging Engineer, EPITA (IMAGE major, class of 2027). Graphics Programmer Available for a six-month engineering internship in 2027.
+
+Bilingual site: French at https://lance-leau.github.io/ (default), English at https://lance-leau.github.io/en/. Static HTML; the same facts as JSON at https://lance-leau.github.io/projects.json and as Markdown at https://lance-leau.github.io/llms-full.txt. Each project page states the problem, technologies, personal contributions, measured results, and what was added specifically for the portfolio.
+
+## Selected projects
+- [Deferred PBR renderer](https://lance-leau.github.io/en/projects/deferred-pbr-engine/): Real-time renderer in C++ / OpenGL 4.5: deferred shading, PBR materials (Cook-Torrance GGX), image-based lighting, shadows and light volumes.
+- [Real-time fur](https://lance-leau.github.io/en/projects/realtime-fur/): Real-time shell-textured fur on the Stanford bunny: 64 instanced layers, strand physics in a compute shader and silhouette fins in a geometry shader.
+- [Dassault Systèmes: CAD in augmented reality](https://lance-leau.github.io/en/projects/handheld-ar-cad/): End-of-studies project with Dassault Systèmes: place, explore and measure a CAD model in augmented reality, in a smartphone browser.
+- [CNRS: retinal imaging with Doppler holography](https://lance-leau.github.io/en/projects/cnrs-scientific-imaging/): R&D internship at Institut Langevin on EyeFlow, the platform that quantifies retinal blood flow from laser Doppler holography: non-rigid registration, flow analysis, and a processing step cut from 90 to 8 seconds.
+
+## Other projects
+- [Motion detection in CUDA](https://lance-leau.github.io/en/projects/cuda-motion-detection/): GStreamer plugin detecting moving objects, ported from CPU to GPU then optimised from Nsight measurements: from 82.5 to 1,222 frames per second.
+- [CPU SDF ray marching](https://lance-leau.github.io/en/projects/sdf-raymarcher/): Mesh-free 3D modeller: objects as signed distance functions, boolean operations and smooth unions, ray-marched on the CPU in real time.
+- [Particle campfire](https://lance-leau.github.io/en/projects/campfire-particles/): Interactive OpenGL scene: a real-time campfire made of four particle systems that dynamically lights the scene.
+- [Panorama stitching](https://lance-leau.github.io/en/projects/panorama-stitching/): Automatic photo-to-panorama stitching: SIFT, hand-written matching and RANSAC homography, Python prototype ported to C++.
+
+
+## Contact
+- GitHub: https://github.com/lance-leau
+- LinkedIn: https://www.linkedin.com/in/lancelot-doucet
+- Email: lancelot.dou7@gmail.com
+
+## Optional
+- [Full text of every page, Markdown](https://lance-leau.github.io/llms-full.txt)
+- [Structured data and raw benchmark numbers, JSON](https://lance-leau.github.io/projects.json)

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Real-time fur, Lancelot Doucet</title>
+<meta name="description" content="Real-time shell-textured fur on the Stanford bunny: 64 instanced layers, strand physics in a compute shader and silhouette fins in a geometry shader.">
+<meta name="author" content="Lancelot Doucet">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://lance-leau.github.io/en/projects/realtime-fur/">
+<link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/projects/realtime-fur/">
+<link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/projets/realtime-fur/">
+<link rel="alternate" hreflang="x-default" href="https://lance-leau.github.io/projets/realtime-fur/">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+<link rel="alternate" type="application/json" title="Projects data" href="/projects.json">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Real-time fur, Lancelot Doucet">
+<meta property="og:description" content="Real-time shell-textured fur on the Stanford bunny: 64 instanced layers, strand physics in a compute shader and silhouette fins in a geometry shader.">
+<meta property="og:url" content="https://lance-leau.github.io/en/projects/realtime-fur/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://lance-leau.github.io/media/fur/openglapin-thumb-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<link rel="stylesheet" href="/css/main.css">
+<script type="module" src="/js/main.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://lance-leau.github.io/en/projects/realtime-fur/","name":"Real-time fur","headline":"Real-time fur","description":"Real-time shell-textured fur on the Stanford bunny: 64 instanced layers, strand physics in a compute shader and silhouette fins in a geometry shader.","url":"https://lance-leau.github.io/en/projects/realtime-fur/","inLanguage":"en-US","dateCreated":"2026","author":{"@id":"https://lance-leau.github.io/#person","@type":"Person","name":"Lancelot Doucet"},"keywords":"C++, OpenGL 4.5, GLSL, Compute shaders, Geometry shaders","codeRepository":"https://github.com/lance-leau/fur-shell-texturing","image":"https://lance-leau.github.io/media/fur/openglapin-thumb-poster.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lancelot Doucet","item":"https://lance-leau.github.io/en/"},{"@type":"ListItem","position":2,"name":"Real-time fur","item":"https://lance-leau.github.io/en/projects/realtime-fur/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header wrap">
+  <a class="brand" href="/en/">Lancelot Doucet</a>
+  <nav class="links" aria-label="Links"><a href="https://github.com/lance-leau" rel="me">GitHub</a><a href="https://www.linkedin.com/in/lancelot-doucet" rel="me">LinkedIn</a><a href="mailto:lancelot.dou7@gmail.com">Email</a><a class="lang" href="/projets/realtime-fur/" hreflang="fr" lang="fr">Français</a></nav>
+</header>
+<main id="main">
+
+<article class="page">
+  <header class="wrap page__head">
+    <h1>Real-time fur</h1>
+    <p class="meta">Solo project, advanced OpenGL course (POGL), EPITA, 2026</p>
+  </header>
+  <div class="page__hero"><div class="stage"><video class="" muted loop playsinline autoplay preload="auto"
+      poster="/media/fur/longfur-poster.jpg" width="1600" height="900" aria-label="The Stanford bunny covered in long agouti fur blowing in the wind (128 shells, wind 70).">
+      <source src="/media/fur/longfur.mp4" type="video/mp4">
+    </video>
+    <p class="sr-only">The Stanford bunny covered in long agouti fur blowing in the wind (128 shells, wind 70).</p></div>
+  <figure class="film">
+    <video controls preload="none" playsinline poster="/media/fur/openglapin-poster.jpg" width="1024" height="576" aria-label="Project video (2 min): fur growth, shells, density, coats, fins, physics, wind, grass."><source src="/media/fur/openglapin.mp4" type="video/mp4"></video>
+    <figcaption><b>The project video (2 min)</b>: growing fur, shells, density, 9 coats, fins, physics, wind, and the same shaders on 1.7 million grass blades.</figcaption>
+  </figure></div>
+  <div class="wrap prose">
+    <section><h2>The problem</h2><p>Display dense fur that reacts to wind and inertia, in real time, without modelling every hair as geometry. This is the games technique (Shadow of the Colossus, Dark Souls, Genshin Impact): stacked layers for volume, simplified physics for motion.</p></section>
+    <section><h2>My contributions</h2><ul><li>Shell texturing in a single instanced draw call: 64 shells along the normals, cut into strands by the fragment shader.</li><li>Per-strand physics in a compute shader: Verlet integration, spring towards the rest pose, gravity, 3D-noise wind, fixed 240 Hz step.</li><li>Geometry-shader fins on the silhouette to fill the gaps of edge-on shells (Lengyel et al., 2001).</li><li>Optimisations: de-duplicated index buffer (from 208,998 to 34,835 vertices), wind noise moved from fragment to compute.</li></ul></section>
+    <section><h2>Results</h2>
+      
+<ul class="metrics" role="list">
+  <li><strong>8.1 ms</strong> for 64 fur layers at 1080p <span>(RTX 3060 Laptop)</span></li><li><strong>0.1 ms</strong> for the physics of 34,835 strands <span>(4 Verlet substeps per frame)</span></li><li><strong>÷6</strong> vertices after de-duplication <span>(from 208,998 to 34,835)</span></li>
+</ul>
+      
+<figure class="fig compare-fig">
+  <div class="compare" style="--pos:50%; aspect-ratio:1800/1350">
+    <img class="compare__img" src="/media/fur/fins-off-1800.jpg" alt="Silhouette without fins: sparse edge" width="1800" height="1350" loading="lazy" decoding="async">
+    <div class="compare__after">
+      <img class="compare__img" src="/media/fur/fins-on-1800.jpg" alt="Same view with fins: dense silhouette" width="1800" height="1350" loading="lazy" decoding="async">
+    </div>
+    <span class="compare__tag compare__tag--l">Fins off</span>
+    <span class="compare__tag compare__tag--r">Fins on</span>
+    <div class="compare__handle" aria-hidden="true"></div>
+    <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Drag to compare : Fins off / Fins on">
+  </div>
+  <figcaption>Fins cost 0.25 ms: 104,499 edges tested per frame.</figcaption>
+</figure></section>
+    <section><details class="deep"><summary>Technical details</summary><div class="deep__body">
+      <h3>Physics</h3>
+      <figure class="eq"><!--tex:d:XG1hdGhiZnt4fV97bisxfSA9IFxtYXRoYmZ7eH1fbiArIFxnYW1tYVwsKFxtYXRoYmZ7eH1fbiAtIFxtYXRoYmZ7eH1fe24tMX0pICsgXG1hdGhiZnthfVwsXERlbHRhIHReMixccXVhZCBrID0gMS4yXCxcZnJhY3tnfXtMfSxccXVhZCBcZ2FtbWEgPSBlXnstMlx6ZXRhXHNxcnR7a31cLFxEZWx0YSB0fQ==--><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="bold">x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi mathvariant="bold">x</mi><mi>n</mi></msub><mo>+</mo><mi>γ</mi><mtext> </mtext><mo stretchy="false">(</mo><msub><mi mathvariant="bold">x</mi><mi>n</mi></msub><mo>−</mo><msub><mi mathvariant="bold">x</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mo>+</mo><mi mathvariant="bold">a</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><msup><mi>t</mi><mn>2</mn></msup><mo separator="true">,</mo><mspace width="1em"/><mi>k</mi><mo>=</mo><mn>1.2</mn><mtext> </mtext><mfrac><mi>g</mi><mi>L</mi></mfrac><mo separator="true">,</mo><mspace width="1em"/><mi>γ</mi><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>ζ</mi><msqrt><mi>k</mi></msqrt><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\mathbf{x}_{n+1} = \mathbf{x}_n + \gamma\,(\mathbf{x}_n - \mathbf{x}_{n-1}) + \mathbf{a}\,\Delta t^2,\quad k = 1.2\,\frac{g}{L},\quad \gamma = e^{-2\zeta\sqrt{k}\,\Delta t}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6528em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathbf">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">+</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathbf">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.05556em;">γ</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathbf">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathbf">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0585em;vertical-align:-0.1944em;"></span><span class="mord mathbf">a</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.7936em;vertical-align:-0.686em;"></span><span class="mord">1.2</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">L</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">g</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.05556em;">γ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0695em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.0695em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">2</span><span class="mord mathnormal mtight" style="margin-right:0.07378em;">ζ</span><span class="mord sqrt mtight"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9378em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mtight" style="padding-left:0.833em;"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span><span style="top:-2.8978em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail mtight" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1022em;"><span></span></span></span></span></span><span class="mspace mtight" style="margin-right:0.1952em;"></span><span class="mord mtight">Δ</span><span class="mord mathnormal mtight">t</span></span></span></span></span></span></span></span></span></span></span></span></span><!--/tex--><figcaption>Verlet with no stored velocity; stiffness tied to length L; stable exponential damping (ζ = 0.6, Δt = 1/240 s).</figcaption></figure>
+      
+<figure class="fig ">
+  <div class="fig__media"><video class="" muted loop playsinline preload="none" data-lazy
+      poster="/media/fur/ball-poster.jpg" width="1600" height="900" aria-label="Long-haired ball (192 shells) swinging; strands trail with inertia.">
+      <source src="/media/fur/ball.mp4" type="video/mp4">
+    </video>
+    <p class="sr-only">Long-haired ball (192 shells) swinging; strands trail with inertia.</p></div>
+  <figcaption>Long hair (192 shells): all the inertia comes from Verlet.</figcaption>
+</figure>
+      <h3>Shell count</h3>
+      <div class="grid-3">
+        <figure class="tile"><picture>
+    <source type="image/webp" srcset="/media/fur/shells-4-900.webp 900w, /media/fur/shells-4-1800.webp 1800w" sizes="(max-width: 640px) 50vw, 260px">
+    <img class="" src="/media/fur/shells-4-1800.jpg" srcset="/media/fur/shells-4-900.jpg 900w, /media/fur/shells-4-1800.jpg 1800w" sizes="(max-width: 640px) 50vw, 260px"
+      width="1800" height="1350" alt="Fur with 4 shells" loading="lazy" decoding="async">
+  </picture><figcaption>4 shells</figcaption></figure><figure class="tile"><picture>
+    <source type="image/webp" srcset="/media/fur/shells-16-900.webp 900w, /media/fur/shells-16-1800.webp 1800w" sizes="(max-width: 640px) 50vw, 260px">
+    <img class="" src="/media/fur/shells-16-1800.jpg" srcset="/media/fur/shells-16-900.jpg 900w, /media/fur/shells-16-1800.jpg 1800w" sizes="(max-width: 640px) 50vw, 260px"
+      width="1800" height="1350" alt="Fur with 16 shells" loading="lazy" decoding="async">
+  </picture><figcaption>16 shells</figcaption></figure><figure class="tile"><picture>
+    <source type="image/webp" srcset="/media/fur/shells-64-900.webp 900w, /media/fur/shells-64-1800.webp 1800w" sizes="(max-width: 640px) 50vw, 260px">
+    <img class="" src="/media/fur/shells-64-1800.jpg" srcset="/media/fur/shells-64-900.jpg 900w, /media/fur/shells-64-1800.jpg 1800w" sizes="(max-width: 640px) 50vw, 260px"
+      width="1800" height="1350" alt="Fur with 64 shells" loading="lazy" decoding="async">
+  </picture><figcaption>64 shells</figcaption></figure>
+      </div>
+      
+<div class="table-wrap">
+  <table class="data">
+    <caption>GPU time per pass, 1920×1080 (ms)</caption>
+    <thead><tr><th scope="col" class="">Shells</th><th scope="col" class="r">Shells</th><th scope="col" class="r">Physics</th><th scope="col" class="r">Fins</th></tr></thead>
+    <tbody>
+      <tr class=""><th scope="row">16</th><td class="r">2.42</td><td class="r">0.12</td><td class="r">0.27</td></tr><tr class="hl"><th scope="row">64</th><td class="r">8.08</td><td class="r">0.10</td><td class="r">0.24</td></tr><tr class=""><th scope="row">128</th><td class="r">21.68</td><td class="r">0.10</td><td class="r">0.25</td></tr>
+    </tbody>
+  </table>
+  
+</div></div></details></section>
+    <section class="aside">
+      <p><span>Technologies</span>C++, OpenGL 4.5, GLSL, Compute shaders, Geometry shaders</p>
+      <p><span>Code</span><a href="https://github.com/lance-leau/fur-shell-texturing">github.com/lance-leau/fur-shell-texturing</a></p>
+      <p class="small">The close-ups and the ball in the details section were captured with a capture mode added for this portfolio (colours differ from the original).</p>
+    </section>
+    <a class="next" href="/en/projects/handheld-ar-cad/"><span>Next project</span>Dassault Systèmes: CAD in augmented reality</a>
+  </div>
+</article>
+</main>
+<footer class="site-footer wrap">
+  <p>Lancelot Doucet, 2026</p>
+  <p><a href="mailto:lancelot.dou7@gmail.com">lancelot.dou7@gmail.com</a></p>
+</footer>
+</body>
+</html>

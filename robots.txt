@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lance-leau.github.io/sitemap.xml
+# Plain-text views for language models: https://lance-leau.github.io/llms.txt and https://lance-leau.github.io/llms-full.txt

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ray marching SDF sur CPU, Lancelot Doucet</title>
+<meta name="description" content="Modeleur 3D sans maillage : objets en fonctions de distance signée, opérations booléennes et unions lissées, rendu par ray marching sur CPU en temps réel.">
+<meta name="author" content="Lancelot Doucet">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://lance-leau.github.io/projets/sdf-raymarcher/">
+<link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/projets/sdf-raymarcher/">
+<link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/projects/sdf-raymarcher/">
+<link rel="alternate" hreflang="x-default" href="https://lance-leau.github.io/projets/sdf-raymarcher/">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+<link rel="alternate" type="application/json" title="Projects data" href="/projects.json">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ray marching SDF sur CPU, Lancelot Doucet">
+<meta property="og:description" content="Modeleur 3D sans maillage : objets en fonctions de distance signée, opérations booléennes et unions lissées, rendu par ray marching sur CPU en temps réel.">
+<meta property="og:url" content="https://lance-leau.github.io/projets/sdf-raymarcher/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://lance-leau.github.io/media/raymarch/anim-thumb-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<link rel="stylesheet" href="/css/main.css">
+<script type="module" src="/js/main.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://lance-leau.github.io/projets/sdf-raymarcher/","name":"Ray marching SDF sur CPU","headline":"Ray marching SDF sur CPU","description":"Modeleur 3D sans maillage : objets en fonctions de distance signée, opérations booléennes et unions lissées, rendu par ray marching sur CPU en temps réel.","url":"https://lance-leau.github.io/projets/sdf-raymarcher/","inLanguage":"fr","dateCreated":"2026","author":{"@id":"https://lance-leau.github.io/#person","@type":"Person","name":"Lancelot Doucet"},"keywords":"C++17, OpenMP, GLFW, SDF","codeRepository":"https://github.com/lance-leau/rayMarching","image":"https://lance-leau.github.io/media/raymarch/anim-thumb-poster.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lancelot Doucet","item":"https://lance-leau.github.io/"},{"@type":"ListItem","position":2,"name":"Ray marching SDF sur CPU","item":"https://lance-leau.github.io/projets/sdf-raymarcher/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="lang-banner" hidden lang="en"><p>This site is in French. <a href="/en/projects/sdf-raymarcher/" hreflang="en-US">Read it in English</a></p><button type="button" class="lang-banner__x" aria-label="Close">×</button></div>
+<header class="site-header wrap">
+  <a class="brand" href="/">Lancelot Doucet</a>
+  <nav class="links" aria-label="Liens"><a href="https://github.com/lance-leau" rel="me">GitHub</a><a href="https://www.linkedin.com/in/lancelot-doucet" rel="me">LinkedIn</a><a href="mailto:lancelot.dou7@gmail.com">Email</a><a class="lang" href="/en/projects/sdf-raymarcher/" hreflang="en-US" lang="en">English</a></nav>
+</header>
+<main id="main">
+
+<article class="page">
+  <header class="wrap page__head">
+    <h1>Ray marching SDF sur CPU</h1>
+    <p class="meta">Introduction à la synthèse d’images, EPITA, en binôme avec Thomas Scheepers</p>
+  </header>
+  <div class="page__hero"><div class="stage"><video class="" muted loop playsinline autoplay preload="auto"
+      poster="/media/raymarch/anim-poster.jpg" width="1280" height="720" aria-label="Une sphère glisse sur un cube sculpté et fond dans la matière par union lissée, pendant que la caméra tourne.">
+      <source src="/media/raymarch/anim.mp4" type="video/mp4">
+    </video>
+    <p class="sr-only">Une sphère glisse sur un cube sculpté et fond dans la matière par union lissée, pendant que la caméra tourne.</p></div></div>
+  <div class="wrap prose">
+    <section><h2>Le problème</h2><p>Sculpter des formes 3D sans maillage : chaque objet est une fonction de distance signée (SDF), combinée aux autres par opérations booléennes ou union lissée, et la scène se modifie pendant le rendu. Le tout sur CPU, en temps réel, alors que le premier prototype tournait à 7 images par seconde.</p></section>
+    <section><h2>Mes contributions</h2><ul><li>Ray marcher et outil de modélisation en C++17 réalisés en binôme : six primitives, CSG, union lissée cubique écrite à la main, textures triplanaires, aperçu en direct, import/export de scènes.</li><li>Optimisations : OpenMP sur la boucle de pixels, terminaison anticipée des rayons, anti-aliasing adaptatif (seuls les bords sont suréchantillonnés).</li></ul></section>
+    <section><h2>Résultats</h2>
+      
+<div class="table-wrap">
+  <table class="data">
+    <caption>Temps par image, 320×180, Intel Core i7-11800H</caption>
+    <thead><tr><th scope="col" class="">Configuration</th><th scope="col" class="r">ms</th><th scope="col" class="r">IPS</th></tr></thead>
+    <tbody>
+      <tr class=""><th scope="row">1 thread, sans AA</th><td class="r">44,01</td><td class="r">22,7</td></tr><tr class=""><th scope="row">16 threads, sans AA</th><td class="r">13,93</td><td class="r">71,8</td></tr><tr class=""><th scope="row">16 threads, SSAA 3×3 complet (comparaison)</th><td class="r">90,89</td><td class="r">11,0</td></tr><tr class="hl"><th scope="row">16 threads, AA adaptatif (livré)</th><td class="r">17,35</td><td class="r">57,6</td></tr>
+    </tbody>
+  </table>
+  <p class="table-note">L’AA adaptatif ne suréchantillonne que 2,2 % des pixels : +25 % de coût, contre +550 % pour un SSAA complet. Mesuré pour ce portfolio.</p>
+</div>
+      
+<figure class="fig compare-fig">
+  <div class="compare" style="--pos:50%; aspect-ratio:1280/720">
+    <img class="compare__img" src="/media/raymarch/aa-off.png" alt="Rendu 320×180 agrandi sans anti-aliasing" width="1280" height="720" loading="lazy" decoding="async">
+    <div class="compare__after">
+      <img class="compare__img" src="/media/raymarch/aa-on.png" alt="Même rendu avec AA adaptatif" width="1280" height="720" loading="lazy" decoding="async">
+    </div>
+    <span class="compare__tag compare__tag--l">Sans AA</span>
+    <span class="compare__tag compare__tag--r">AA adaptatif</span>
+    <div class="compare__handle" aria-hidden="true"></div>
+    <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Glisser pour comparer : Sans AA / AA adaptatif">
+  </div>
+  <figcaption>Résolution réelle (320×180), agrandie ×4.</figcaption>
+</figure></section>
+    <section><details class="deep"><summary>Détails techniques</summary><div class="deep__body">
+      <figure class="eq"><!--tex:d:aCA9IFxmcmFje1xtYXgoayAtIHxkXzEgLSBkXzJ8LFwgMCl9e2t9LFxxcXVhZCBcb3BlcmF0b3JuYW1le3NtaW59X2soZF8xLGRfMikgPSBcbWluKGRfMSxkXzIpIC0gXGZyYWN7aF4zXCxrfXs2fQ==--><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>h</mi><mo>=</mo><mfrac><mrow><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mi mathvariant="normal">∣</mi><msub><mi>d</mi><mn>1</mn></msub><mo>−</mo><msub><mi>d</mi><mn>2</mn></msub><mi mathvariant="normal">∣</mi><mo separator="true">,</mo><mtext> </mtext><mn>0</mn><mo stretchy="false">)</mo></mrow><mi>k</mi></mfrac><mo separator="true">,</mo><mspace width="2em"/><msub><mrow><mi mathvariant="normal">smin</mi><mo>⁡</mo></mrow><mi>k</mi></msub><mo stretchy="false">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>d</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>d</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>−</mo><mfrac><mrow><msup><mi>h</mi><mn>3</mn></msup><mtext> </mtext><mi>k</mi></mrow><mn>6</mn></mfrac></mrow><annotation encoding="application/x-tex">h = \frac{\max(k - |d_1 - d_2|,\ 0)}{k},\qquad \operatorname{smin}_k(d_1,d_2) = \min(d_1,d_2) - \frac{h^3\,k}{6}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.113em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mop">max</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">∣</span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop"><span class="mop"><span class="mord mathrm">smin</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">min</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.1771em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.4911em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">6</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span><!--/tex--><figcaption>Union lissée cubique (continue jusqu’à la dérivée seconde) : la matière coule d’une forme à l’autre.</figcaption></figure>
+      <p>Sphere tracing (64 pas max, contact à 0,02), normales par la technique du tétraèdre (4 évaluations de la SDF au lieu de 6), Blinn-Phong. Les ombres fonctionnaient mais doublaient le coût d’une image : désactivées en temps réel.</p></div></details></section>
+    <section class="aside">
+      <p><span>Technologies</span>C++17, OpenMP, GLFW, SDF</p>
+      <p><span>Code</span><a href="https://github.com/lance-leau/rayMarching">github.com/lance-leau/rayMarching</a></p>
+      <p class="small">L’animation ci-dessus est rendue hors ligne en 1280×720 par le moteur du projet, via un petit harnais ajouté pour le portfolio (le temps réel tourne en 320×180).</p>
+    </section>
+    <a class="next" href="/projets/campfire-particles/"><span>Projet suivant</span>Feu de camp en particules</a>
+  </div>
+</article>
+</main>
+<footer class="site-footer wrap">
+  <p>Lancelot Doucet, 2026</p>
+  <p><a href="mailto:lancelot.dou7@gmail.com">lancelot.dou7@gmail.com</a></p>
+</footer>
+</body>
+</html>

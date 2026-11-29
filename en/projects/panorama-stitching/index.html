@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panorama stitching, Lancelot Doucet</title>
+<meta name="description" content="Automatic photo-to-panorama stitching: SIFT, hand-written matching and RANSAC homography, Python prototype ported to C++.">
+<meta name="author" content="Lancelot Doucet">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://lance-leau.github.io/en/projects/panorama-stitching/">
+<link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/projects/panorama-stitching/">
+<link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/projets/panorama-stitching/">
+<link rel="alternate" hreflang="x-default" href="https://lance-leau.github.io/projets/panorama-stitching/">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+<link rel="alternate" type="application/json" title="Projects data" href="/projects.json">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Panorama stitching, Lancelot Doucet">
+<meta property="og:description" content="Automatic photo-to-panorama stitching: SIFT, hand-written matching and RANSAC homography, Python prototype ported to C++.">
+<meta property="og:url" content="https://lance-leau.github.io/en/projects/panorama-stitching/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://lance-leau.github.io/media/panorama/result-1251.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<link rel="stylesheet" href="/css/main.css">
+<script type="module" src="/js/main.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://lance-leau.github.io/en/projects/panorama-stitching/","name":"Panorama stitching","headline":"Panorama stitching","description":"Automatic photo-to-panorama stitching: SIFT, hand-written matching and RANSAC homography, Python prototype ported to C++.","url":"https://lance-leau.github.io/en/projects/panorama-stitching/","inLanguage":"en-US","dateCreated":"2026","author":{"@id":"https://lance-leau.github.io/#person","@type":"Person","name":"Lancelot Doucet"},"keywords":"C++, Python, OpenCV, RANSAC","codeRepository":"https://github.com/lance-leau/panorama-stitching","image":"https://lance-leau.github.io/media/panorama/result-1251.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lancelot Doucet","item":"https://lance-leau.github.io/en/"},{"@type":"ListItem","position":2,"name":"Panorama stitching","item":"https://lance-leau.github.io/en/projects/panorama-stitching/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header wrap">
+  <a class="brand" href="/en/">Lancelot Doucet</a>
+  <nav class="links" aria-label="Links"><a href="https://github.com/lance-leau" rel="me">GitHub</a><a href="https://www.linkedin.com/in/lancelot-doucet" rel="me">LinkedIn</a><a href="mailto:lancelot.dou7@gmail.com">Email</a><a class="lang" href="/projets/panorama-stitching/" hreflang="fr" lang="fr">Français</a></nav>
+</header>
+<main id="main">
+
+<article class="page">
+  <header class="wrap page__head">
+    <h1>Panorama stitching</h1>
+    <p class="meta">EPITA, pair project with Thomas Scheepers</p>
+  </header>
+  <div class="page__hero"><div class="stage"><picture>
+    <source type="image/webp" srcset="/media/panorama/result-1251.webp 1251w" sizes="100vw">
+    <img class="" src="/media/panorama/result-1251.jpg" srcset="/media/panorama/result-1251.jpg 1251w" sizes="100vw"
+      width="1251" height="786" alt="A seaside street panorama stitched from several photos" fetchpriority="high" decoding="async">
+  </picture></div></div>
+  <div class="wrap prose">
+    <section><h2>The problem</h2><p>Stitch N overlapping photos into one coherent panorama automatically, without manual input and without distortion piling up from one image to the next.</p></section>
+    <section><h2>My contributions</h2><ul><li>Pipeline: SIFT detection, hand-written matching (Lowe ratio < 0.75), DLT homography with hand-written RANSAC (2,000 iterations, 4 px threshold), warping and blending.</li><li>Central reference image: homographies go from the centre outwards to limit distortion.</li><li>Python prototype (OpenCV) then a C++ version, with quantitative evaluation and 32 unit tests.</li></ul></section>
+    <section><h2>Results</h2>
+<div class="table-wrap">
+  <table class="data">
+    <caption>Stitching time, Python (OpenCV) vs C++</caption>
+    <thead><tr><th scope="col" class="">Case</th><th scope="col" class="r">Python</th><th scope="col" class="r">C++</th><th scope="col" class="r">Speed-up</th></tr></thead>
+    <tbody>
+      <tr class=""><th scope="row">One image pair</th><td class="r">1.89 s</td><td class="r">1.37 s</td><td class="r">1.4×</td></tr><tr class="hl"><th scope="row">5 images</th><td class="r">5.42 s</td><td class="r">2.15 s</td><td class="r">2.5×</td></tr>
+    </tbody>
+  </table>
+  <p class="table-note">Quality: 0.86 px reprojection error on RANSAC inliers, SSIM of 0.898 in overlap areas.</p>
+</div></section>
+    
+    <section class="aside">
+      <p><span>Technologies</span>C++, Python, OpenCV, RANSAC</p>
+      <p><span>Code</span><a href="https://github.com/lance-leau/panorama-stitching">github.com/lance-leau/panorama-stitching</a></p>
+      
+    </section>
+    <a class="next" href="/en/projects/deferred-pbr-engine/"><span>Next project</span>Deferred PBR renderer</a>
+  </div>
+</article>
+</main>
+<footer class="site-footer wrap">
+  <p>Lancelot Doucet, 2026</p>
+  <p><a href="mailto:lancelot.dou7@gmail.com">lancelot.dou7@gmail.com</a></p>
+</footer>
+</body>
+</html>

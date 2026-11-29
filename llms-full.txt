@@ -1,0 +1,1039 @@
+# Lancelot Doucet — portfolio (full text)
+
+Generated 2026-11-29. English pages first, then French. Numbers: https://lance-leau.github.io/projects.json.
+
+---
+
+URL: https://lance-leau.github.io/en/
+
+# Lancelot DoucetGraphics Programmer
+
+Real-time rendering, GPU, imaging. EPITA, IMAGE major, 2027. Previously at Dassault Systèmes and Institut Langevin (CNRS).
+
+Available for a six-month engineering internship in 2027.
+
+[Video: Clips: real-time fur, PBR renderer, augmented reality at Dassault Systèmes, Doppler holography at CNRS, particle fire, SDF ray marching.](https://lance-leau.github.io/media/reel.mp4)
+
+## Work
+
+[[Video: Real-time renderer in C++ / OpenGL 4.5: deferred shading, PBR materials (Cook-Torrance GGX), image-based lighting, shadows and light volumes.](https://lance-leau.github.io/media/om3d/turntable-thumb.mp4)
+
+### Deferred PBR renderer
+
+Deferred PBR renderer with image-based lighting in OpenGL 4.5. Three times faster than forward shading with 1,024 lights.](https://lance-leau.github.io/en/projects/deferred-pbr-engine/)
+
+[[Video: Real-time shell-textured fur on the Stanford bunny: 64 instanced layers, strand physics in a compute shader and silhouette fins in a geometry shader.](https://lance-leau.github.io/media/fur/openglapin-thumb.mp4)
+
+### Real-time fur
+
+Shell texturing on the Stanford bunny, 34,835 strands simulated in a compute shader.](https://lance-leau.github.io/en/projects/realtime-fur/)
+
+[[Video: End-of-studies project with Dassault Systèmes: place, explore and measure a CAD model in augmented reality, in a smartphone browser.](https://lance-leau.github.io/media/pfee/exploded.mp4)
+
+[Video: End-of-studies project with Dassault Systèmes: place, explore and measure a CAD model in augmented reality, in a smartphone browser.](https://lance-leau.github.io/media/pfee/measure.mp4)
+
+### Dassault Systèmes: CAD in augmented reality
+
+End-of-studies internship in Munich. Inspecting CAD models in augmented reality, from the phone’s browser.](https://lance-leau.github.io/en/projects/handheld-ar-cad/)
+
+[[Video: R&D internship at Institut Langevin on EyeFlow, the platform that quantifies retinal blood flow from laser Doppler holography: non-rigid registration, flow analysis, and a processing step cut from 90 to 8 seconds.](https://lance-leau.github.io/media/cnrs/vessels-thumb.mp4)
+
+### CNRS: retinal imaging with Doppler holography
+
+Retinal blood-flow analysis. One processing step cut from 90 to 8 seconds.](https://lance-leau.github.io/en/projects/cnrs-scientific-imaging/)
+
+## Also
+
+[![GStreamer plugin detecting moving objects, ported from CPU to GPU then optimised from Nsight measurements: from 82.5 to 1,222 frames per second.](https://lance-leau.github.io/media/gpgpu/die-900.jpg)
+
+### Motion detection in CUDA
+
+GStreamer plugin ported to CUDA and tuned with the profiler. From 82 to 1,222 frames per second.](https://lance-leau.github.io/en/projects/cuda-motion-detection/)
+
+[[Video: Mesh-free 3D modeller: objects as signed distance functions, boolean operations and smooth unions, ray-marched on the CPU in real time.](https://lance-leau.github.io/media/raymarch/anim-thumb.mp4)
+
+### CPU SDF ray marching
+
+Mesh-free 3D modeller rendered on the CPU. From 7 to 58 frames per second with OpenMP.](https://lance-leau.github.io/en/projects/sdf-raymarcher/)
+
+[[Video: Interactive OpenGL scene: a real-time campfire made of four particle systems that dynamically lights the scene.](https://lance-leau.github.io/media/fire/fire-thumb.mp4)
+
+### Particle campfire
+
+Four particle systems and a flickering light, in OpenGL.](https://lance-leau.github.io/en/projects/campfire-particles/)
+
+[![Automatic photo-to-panorama stitching: SIFT, hand-written matching and RANSAC homography, Python prototype ported to C++.](https://lance-leau.github.io/media/panorama/result-1251.jpg)
+
+### Panorama stitching
+
+Hand-written matching and RANSAC. The C++ version runs 2.5 times faster than the Python prototype.](https://lance-leau.github.io/en/projects/panorama-stitching/)
+
+---
+
+URL: https://lance-leau.github.io/en/projects/deferred-pbr-engine/
+
+# Deferred PBR renderer
+
+IMAGE major, EPITA, 3D engine course (OM3D), 2026
+
+[Video: A 360° turntable of the DamagedHelmet model rendered in real time by the engine, lit by an HDR environment map and two rim lights.](https://lance-leau.github.io/media/om3d/turntable.mp4)
+
+## The problem
+
+Render physically plausible materials (metalness, roughness, HDR environment light) in real time, and keep the cost under control when the scene holds hundreds of dynamic lights. The project builds on OM3D, the course’s teaching framework (window, glTF loading, OpenGL abstractions).
+
+## My contributions
+
+- Deferred pipeline: shadow map, Z-prepass, G-buffer, lighting pass, ACES tone mapping.
+- Cook-Torrance PBR shading (GGX distribution, Smith masking, Schlick Fresnel) on glTF metal/roughness materials.
+- *Split-sum* image-based lighting: BRDF LUT precomputed in a compute shader (GGX importance sampling).
+- Point lights as *light volumes* with windowed falloff, PCF shadows, per-pass GPU profiling.
+
+## Results
+
+- **3.3×** deferred vs forward with 1,024 lights (69.6 ms vs 21.0 ms at 1080p)
+- **4.4 ms** per frame with 128 dynamic lights (RTX 3060 Laptop)
+
+**GPU time per frame (ms), 1920×1080**
+
+| Lights | Forward | Deferred | Deferred speed-up |
+| --- | --- | --- | --- |
+| 8 | 1.32 | 1.73 | ×0.77 |
+| 32 | 2.35 | 1.92 | ×1.22 |
+| 128 | 6.83 | 4.35 | ×1.57 |
+| 512 | 25.40 | 10.88 | ×2.33 |
+| 1024 | 69.57 | 20.98 | ×3.32 |
+| 2048 | 162.08 | 61.22 | ×2.65 |
+
+RTX 3060 Laptop, mean of 300 frames, `GL_TIME_ELAPSED` queries. Forward wins with few lights (no G-buffer to write); deferred pulls ahead from ~32 lights.
+
+## Technical details
+
+### The passes
+
+- **Shadow map** 2048², orthographic projection fitted to the scene bounding sphere.
+
+- **Z-prepass**, then a `GL_EQUAL` test: each pixel is shaded once.
+
+- **G-buffer**: albedo + roughness, normal + metalness; bounding-sphere culling.
+
+- **Sun + environment** full screen: position rebuilt from depth (reversed-Z, infinite far plane), 3×3 PCF shadow.
+
+- **Point lights**: one sphere per light, front faces culled, inverted depth test, additive blending.
+
+- **Tone mapping** ACES (Narkowicz fit).
+
+![Final channel of the G-buffer](https://lance-leau.github.io/media/om3d/gbuffer-final-750.jpg)
+
+_Final_
+
+![Albedo channel of the G-buffer](https://lance-leau.github.io/media/om3d/gbuffer-albedo-750.jpg)
+
+_Albedo_
+
+![Normals channel of the G-buffer](https://lance-leau.github.io/media/om3d/gbuffer-normal-750.jpg)
+
+_Normals_
+
+![Roughness channel of the G-buffer](https://lance-leau.github.io/media/om3d/gbuffer-roughness-750.jpg)
+
+_Roughness_
+
+![Metalness channel of the G-buffer](https://lance-leau.github.io/media/om3d/gbuffer-metallic-750.jpg)
+
+_Metalness_
+
+![Emissive channel of the G-buffer](https://lance-leau.github.io/media/om3d/gbuffer-emissive-750.jpg)
+
+_Emissive_
+
+### BRDF
+
+$$f = (1-F)(1-m)\frac{\rho}{\pi} + \frac{D\,G\,F}{4\,(\mathbf{n}\cdot\mathbf{l})(\mathbf{n}\cdot\mathbf{v})},\quad D_{\mathrm{GGX}} = \frac{\alpha^2}{\pi\left((\mathbf{n}\cdot\mathbf{h})^2(\alpha^2-1)+1\right)^2},\ \alpha=r^2$$
+
+![Sphere grid: gold, red and white plastic, roughness increasing left to right](https://lance-leau.github.io/media/om3d/materials-2560.jpg)
+
+_Roughness from 0.04 to 1, left to right._
+
+### Environment lighting
+
+$$L_{\mathrm{spec}} \approx L_{\mathrm{pref}}(\mathbf{r}, r)\,\big(F_0\,A(\mathbf{n}\cdot\mathbf{v}, r) + B(\mathbf{n}\cdot\mathbf{v}, r)\big)$$
+
+_Split-sum (Karis, 2013): A and B in a 512² LUT computed by a compute shader (1,024 Hammersley samples per texel)._
+
+Limitation: the environment mip chain is box-filtered, not GGX-prefiltered.
+
+Credits: DamagedHelmet (Khronos, CC BY 4.0, theblueturtle_) · “Pretoria Gardens” HDRI (Poly Haven, CC0).
+
+TechnologiesC++17, OpenGL 4.5, GLSL, glTF 2.0, Dear ImGui
+
+CodePrivate code
+
+For this portfolio, a capture mode and emissive output in the G-buffer were added to produce the images, plus a forward path used only for the comparison above.
+
+[Next projectReal-time fur](https://lance-leau.github.io/en/projects/realtime-fur/)
+
+---
+
+URL: https://lance-leau.github.io/en/projects/realtime-fur/
+
+# Real-time fur
+
+Solo project, advanced OpenGL course (POGL), EPITA, 2026
+
+[Video: The Stanford bunny covered in long agouti fur blowing in the wind (128 shells, wind 70).](https://lance-leau.github.io/media/fur/longfur.mp4)
+
+[Video: Project video (2 min): fur growth, shells, density, coats, fins, physics, wind, grass.](https://lance-leau.github.io/media/fur/openglapin.mp4)
+
+_Long hair (192 shells): all the inertia comes from Verlet._
+
+### Shell count
+
+![Fur with 4 shells](https://lance-leau.github.io/media/fur/shells-4-1800.jpg)
+
+_4 shells_
+
+![Fur with 16 shells](https://lance-leau.github.io/media/fur/shells-16-1800.jpg)
+
+_16 shells_
+
+![Fur with 64 shells](https://lance-leau.github.io/media/fur/shells-64-1800.jpg)
+
+_64 shells_
+
+**GPU time per pass, 1920×1080 (ms)**
+
+| Shells | Shells | Physics | Fins |
+| --- | --- | --- | --- |
+| 16 | 2.42 | 0.12 | 0.27 |
+| 64 | 8.08 | 0.10 | 0.24 |
+| 128 | 21.68 | 0.10 | 0.25 |
+
+TechnologiesC++, OpenGL 4.5, GLSL, Compute shaders, Geometry shaders
+
+Code[github.com/lance-leau/fur-shell-texturing](https://github.com/lance-leau/fur-shell-texturing)
+
+The close-ups and the ball in the details section were captured with a capture mode added for this portfolio (colours differ from the original).
+
+[Next projectDassault Systèmes: CAD in augmented reality](https://lance-leau.github.io/en/projects/handheld-ar-cad/)
+
+---
+
+URL: https://lance-leau.github.io/en/projects/handheld-ar-cad/
+
+# Dassault Systèmes: CAD in augmented reality
+
+Dassault Systèmes, Munich, end-of-studies internship (PFEE), February 2026 to January 2027, international team, in English
+
+[Video: Exploded view of a car placed on a wooden floor in augmented reality.](https://lance-leau.github.io/media/pfee/exploded.mp4)
+
+[Video: Measuring a model on the floor with a virtual ruler in centimetres.](https://lance-leau.github.io/media/pfee/measure.mp4)
+
+[Video: The AR ruler laid along a real tape measure reads 50.0 cm.](https://lance-leau.github.io/media/pfee/tape.mp4)
+
+## The problem
+
+CAD models are usually handled with a mouse, on a large screen, through a part tree. The brief: inspect one on a smartphone, in the real room, by touch (select, hide, explode, measure), with no app to install and without the tree. Weekly reviews with Dassault Systèmes and regular user tests.
+
+## My contributions
+
+- A mobile app for real-time visualisation and manipulation of complex CAD models in augmented reality (WebXR, Three.js).
+- Hierarchical part selection, multi-touch interaction and real-time 3D manipulation of assemblies.
+- Development in a globally distributed engineering team, in English, with Git.
+
+## Results
+
+- **1 pixel** read back per selection, whatever the model size (no perceptible latency on 245,600 triangles)
+- **50.0 cm** measured in AR for 50 cm on a tape measure
+
+- Part selection by *GPU picking*: each part rendered with an id colour into a 1×1-pixel off-screen target, one pixel read back, no ray-triangle test on the CPU. Replaces Three.js raycasting, whose latency was noticeable on a 245,600-triangle model.
+- Shadows cast on the real floor (transparent proxy plane composited over the camera feed), compatible with the exploded view and hidden parts.
+- Scaling through the camera rig instead of the mesh: no distortion, the model stays anchored.
+- Gestures redesigned after user tests: joystick and two modes dropped for two-finger gestures and a state that follows the selection.
+
+List above: team work.
+
+## Technical details
+
+Stack: strict TypeScript, Three.js, WebXR (`immersive-ar` session, hit-test), Vite; target Chrome on Android. Architecture of independent systems: central gesture recogniser with precedence, picking, shadows, undo/redo history, tutorial, performance overlay.
+
+Gesture review of 6 AR apps (Quick Look, Adobe Aero, IKEA Place, ARCore, SketchUp AR, HoloLens 2) at the start of the project.
+
+[Video: The AR ruler laid along a real tape measure reads 50.0 cm.](https://lance-leau.github.io/media/pfee/tape.mp4)
+
+_Measurement checked against a tape._
+
+TechnologiesTypeScript, Three.js, WebXR, WebGL 2
+
+CodePrivate code
+
+[Next projectCNRS: retinal imaging with Doppler holography](https://lance-leau.github.io/en/projects/cnrs-scientific-imaging/)
+
+---
+
+URL: https://lance-leau.github.io/en/projects/cnrs-scientific-imaging/
+
+# CNRS: retinal imaging with Doppler holography
+
+Institut Langevin (CNRS / ESPCI Paris), with the Quinze-Vingts Eye Hospital, five-month R&D internship, September 2025 to January 2026
+
+[Video: Map of arteries (red) and veins (blue) around the optic nerve, with blood velocity distributions pulsing with the heartbeat.](https://lance-leau.github.io/media/cnrs/velocity.mp4)
+
+## The problem
+
+Laser Doppler holography films the retina at very high frame rates and measures blood flow inside the vessels, in a clinical setting (Quinze-Vingts Eye Hospital). EyeFlow turns that raw data into quantitative measurements: velocities, volume rate, arterial and venous pulsatility. The analyses had to become more robust and faster, on retinal videos that move.
+
+## My contributions
+
+- **Non-rigid** image registration to stabilise retinal videos, developed then integrated into the EyeFlow pipeline.
+- Flow analysis: contributions to harmonic and Womersley-based analysis and to displacement-field analysis; analysis tooling for raw sensor data (FFT, HDF5 files).
+- Hypothesis-driven profiling of a bottleneck: one processing step went from **90 s to 8 s** (−91%).
+- Co-author of **two conference papers** presented at Optica Digital Holography, and of an ongoing publication on retinal arterial pulse shape.
+
+## Results
+
+- **90 s to 8 s** on an EyeFlow processing step (−91%, hypothesis-driven profiling)
+- **2** Optica Digital Holography papers as co-author
+
+[Video: Colour Doppler, optic nerve head](https://lance-leau.github.io/media/cnrs/onh.mp4)
+
+_Colour Doppler, optic nerve head_
+
+[Video: Retinal flow, Doppler holography](https://lance-leau.github.io/media/cnrs/doppler.mp4)
+
+_Retinal flow, Doppler holography_
+
+[Video: Blood volume rate per segment](https://lance-leau.github.io/media/cnrs/bvr.mp4)
+
+_Blood volume rate per segment_
+
+TechnologiesMATLAB, Traitement d’image, FFT, HDF5
+
+CodePrivate code
+
+Visuals: EyeFlow, Institut Langevin (eyeflow.org), used with permission.
+
+[Next projectMotion detection in CUDA](https://lance-leau.github.io/en/projects/cuda-motion-detection/)
+
+---
+
+URL: https://lance-leau.github.io/en/projects/cuda-motion-detection/
+
+# Motion detection in CUDA
+
+GPGPU course, IMAGE major, EPITA, June 2026, team of 4
+
+[Video: Plugin demo on a highway video: every moving vehicle is covered by a red mask, frame by frame.](https://lance-leau.github.io/media/gpgpu/demo.mp4)
+
+Frames per second · 320×240 · GTX 1650
+
+82.5 CPU
+
+1,222 GPU
+
+14.8×
+
+## The problem
+
+Detect moving objects over a static background in a GStreamer video stream, in real time. The algorithm is given (reservoir-sampling background model, morphology, hysteresis thresholding); the challenge is porting it to the GPU and optimising it from measurements.
+
+## My contributions
+
+- Profiling with Nsight Systems and Nsight Compute: one kernel holds 66.5% of GPU time and is memory-bound (3.4% compute vs 58% memory throughput).
+- Bottleneck analysis that drove the team’s optimisations (AoS to SoA for coalesced access, work per thread), and participation in them.
+- Wrote the performance analysis report.
+
+Team: Thomas Scheepers (CPU version and GPU port), Erwan Le Grand and Alex Dreau (optimisations).
+
+## Results
+
+![GPU time per kernel, naive version: background_update 66.5%, erode_disk 10.3%, reconstruction 9.7%, dilate_disk 9.6%](https://lance-leau.github.io/media/gpgpu/donut-naive-900.jpg)
+
+_Naive version: one kernel takes 66.5% of GPU time._
+
+![Breakdown after SoA: background_update 65.7%, other kernels around 10.4% each](https://lance-leau.github.io/media/gpgpu/donut-soa-900.jpg)
+
+_After SoA: the kernel is 2.7 times faster but still dominant._
+
+![Breakdown after work per thread: background_update 61.8%, erode 11.5%, reconstruction 3.4%, dilate 11.7%, other 11.6%](https://lance-leau.github.io/media/gpgpu/donut-wpt-900.jpg)
+
+_After work per thread: 61.8%._
+
+**Frames per second on the test video (320×240, GTX 1650)**
+
+| Version | FPS | vs CPU |
+| --- | --- | --- |
+| CPU (baseline) | 82.5 |  |
+| Naive GPU | 927.8 | ×11.2 |
+| + shared memory | 935.7 | ×11.3 |
+| + AoS → SoA | 1,194.2 | ×14.5 |
+| + work per thread | 1,222.0 | ×14.8 |
+
+Team measurements (project report). AoS to SoA is the main win: −62% on the most expensive kernel (from 277.4 to 104.3 µs per frame). At 640×480 the gain reaches 18.5×.
+
+## Technical details
+
+- **Background**: per-pixel *weighted reservoir sampling* (K = 4), difference score fused into the same kernel.
+
+- Morphological **opening** (radius-3 disc), then **hysteresis** (15 / 30) by iterative reconstruction relaunched while a `has_changed` flag is set.
+
+- **Closing** (radius 2, added to the brief) and red mask. One thread per pixel, 16×16 blocks.
+
+![Memory transfer time: Device to Host 62.0%, Host to Device 35.9%, memset 2.1%](https://lance-leau.github.io/media/gpgpu/donut-transfers-900.jpg)
+
+_Memory transfers: 62% of the time goes to Device to Host copies._
+
+AoS to SoA: the background state was an 80-byte struct per pixel; a warp reading a 4-byte field touched 27 memory sectors, versus 2.7 with one array per field. Transfers remain fragmented (17,468 copies for 1,700 frames): next step, pinned memory and CUDA streams.
+
+TechnologiesCUDA, C++, GStreamer, Nsight Systems, Nsight Compute
+
+CodePrivate code
+
+Thumbnail: Nvidia Turing GPU die (TU116), photo by Fritzchens Fritz, CC0.
+
+[Next projectCPU SDF ray marching](https://lance-leau.github.io/en/projects/sdf-raymarcher/)
+
+---
+
+URL: https://lance-leau.github.io/en/projects/sdf-raymarcher/
+
+# CPU SDF ray marching
+
+Introduction to image synthesis, EPITA, pair project with Thomas Scheepers
+
+[Video: A sphere slides over a sculpted cube and melts into it through the smooth union while the camera orbits.](https://lance-leau.github.io/media/raymarch/anim.mp4)
+
+## The problem
+
+Sculpt 3D shapes without a mesh: every object is a signed distance function (SDF), combined with the others through boolean operations or a smooth union, and the scene can be edited while it renders. All on the CPU, in real time, when the first prototype ran at 7 frames per second.
+
+## My contributions
+
+- Ray marcher and modelling tool in C++17, built as a pair: six primitives, CSG, hand-derived cubic smooth union, triplanar textures, live preview, scene import/export.
+- Optimisations: OpenMP on the pixel loop, early ray termination, adaptive anti-aliasing (only edges are supersampled).
+
+## Results
+
+**Time per frame, 320×180, Intel Core i7-11800H**
+
+| Configuration | ms | FPS |
+| --- | --- | --- |
+| 1 thread, no AA | 44.01 | 22.7 |
+| 16 threads, no AA | 13.93 | 71.8 |
+| 16 threads, full 3×3 SSAA (comparison) | 90.89 | 11.0 |
+| 16 threads, adaptive AA (shipped) | 17.35 | 57.6 |
+
+Adaptive AA only supersamples 2.2% of pixels: +25% cost, versus +550% for full SSAA. Measured for this portfolio.
+
+![320×180 render upscaled without anti-aliasing](https://lance-leau.github.io/media/raymarch/aa-off.png)
+
+![Same render with adaptive AA](https://lance-leau.github.io/media/raymarch/aa-on.png)
+
+No AA
+Adaptive AA
+
+_Actual resolution (320×180), upscaled 4×._
+
+## Technical details
+
+$$h = \frac{\max(k - |d_1 - d_2|,\ 0)}{k},\qquad \operatorname{smin}_k(d_1,d_2) = \min(d_1,d_2) - \frac{h^3\,k}{6}$$
+
+_Cubic smooth union (continuous up to the second derivative): matter flows from one shape into the other._
+
+Sphere tracing (64 steps max, hit at 0.02), tetrahedral normals (4 SDF evaluations instead of 6), Blinn-Phong. Shadows worked but doubled the frame cost: disabled in real time.
+
+TechnologiesC++17, OpenMP, GLFW, SDF
+
+Code[github.com/lance-leau/rayMarching](https://github.com/lance-leau/rayMarching)
+
+The animation above is rendered offline at 1280×720 by the project’s engine, through a small harness added for the portfolio (real time runs at 320×180).
+
+[Next projectParticle campfire](https://lance-leau.github.io/en/projects/campfire-particles/)
+
+---
+
+URL: https://lance-leau.github.io/en/projects/campfire-particles/
+
+# Particle campfire
+
+EPITA, pair project with Thomas Scheepers
+
+[Video: A night campfire under a tripod, flames and sparks, the floor lit in orange.](https://lance-leau.github.io/media/fire/fire.mp4)
+
+## The problem
+
+Render a believable fire in real time with particles: flames, smoke, embers and sparks, each with its own behaviour, lighting the scene around them.
+
+## My contributions
+
+- Four particle systems (flames, smoke, embers, sparks) simulated on the CPU: origin, velocity, lifetime, age; position and age streamed to the GPU in a VBO.
+- Draw order and blending: opaque scene first, then alpha-blended smoke and additive fire with depth writes off.
+- Flickering point light (sum of three sine waves), Blinn-Phong and inverse-square falloff on the wood and floor.
+- .obj import, skybox, floor, fog, free camera.
+
+## Results
+
+Smooth real-time scene with all four systems running and dynamic lighting. Next steps noted at the end of the project: fixed-size particle pool, textures on particles and meshes.
+
+TechnologiesC++17, OpenGL 3.3, GLSL, GLFW
+
+CodePrivate code
+
+For the video, a capture mode (fixed camera, fixed time step) was added and a missing floor vertex was fixed.
+
+[Next projectPanorama stitching](https://lance-leau.github.io/en/projects/panorama-stitching/)
+
+---
+
+URL: https://lance-leau.github.io/en/projects/panorama-stitching/
+
+# Panorama stitching
+
+EPITA, pair project with Thomas Scheepers
+
+![A seaside street panorama stitched from several photos](https://lance-leau.github.io/media/panorama/result-1251.jpg)
+
+## The problem
+
+Stitch N overlapping photos into one coherent panorama automatically, without manual input and without distortion piling up from one image to the next.
+
+## My contributions
+
+- Pipeline: SIFT detection, hand-written matching (Lowe ratio
+- Central reference image: homographies go from the centre outwards to limit distortion.
+- Python prototype (OpenCV) then a C++ version, with quantitative evaluation and 32 unit tests.
+
+## Results
+
+**Stitching time, Python (OpenCV) vs C++**
+
+| Case | Python | C++ | Speed-up |
+| --- | --- | --- | --- |
+| One image pair | 1.89 s | 1.37 s | 1.4× |
+| 5 images | 5.42 s | 2.15 s | 2.5× |
+
+Quality: 0.86 px reprojection error on RANSAC inliers, SSIM of 0.898 in overlap areas.
+
+TechnologiesC++, Python, OpenCV, RANSAC
+
+Code[github.com/lance-leau/panorama-stitching](https://github.com/lance-leau/panorama-stitching)
+
+[Next projectDeferred PBR renderer](https://lance-leau.github.io/en/projects/deferred-pbr-engine/)
+
+---
+
+URL: https://lance-leau.github.io/
+
+# Lancelot DoucetProgrammeur graphique
+
+Rendu temps réel, GPU, imagerie. EPITA, majeure IMAGE, 2027. Passé par Dassault Systèmes et l’Institut Langevin (CNRS).
+
+Disponible pour un stage ingénieur de six mois en 2027.
+
+[Video: Extraits : fourrure temps réel, moteur PBR, réalité augmentée chez Dassault Systèmes, holographie Doppler au CNRS, feu de particules, ray marching SDF.](https://lance-leau.github.io/media/reel.mp4)
+
+## Projets
+
+[[Video: Moteur de rendu temps réel en C++ / OpenGL 4.5 : rendu différé, matériaux PBR (Cook-Torrance GGX), éclairage par l’environnement, ombres et volumes de lumière.](https://lance-leau.github.io/media/om3d/turntable-thumb.mp4)
+
+### Moteur de rendu PBR différé
+
+Rendu différé, PBR et éclairage par l’environnement en OpenGL 4.5. Trois fois plus rapide que le forward à 1 024 lumières.](https://lance-leau.github.io/projets/deferred-pbr-engine/)
+
+[[Video: Fourrure temps réel par shell texturing sur le lapin de Stanford : 64 couches instanciées, physique des mèches en compute shader et fins de silhouette en geometry shader.](https://lance-leau.github.io/media/fur/openglapin-thumb.mp4)
+
+### Fourrure temps réel
+
+Shell texturing sur le lapin de Stanford, 34 835 mèches simulées en compute shader.](https://lance-leau.github.io/projets/realtime-fur/)
+
+[[Video: Projet de fin d’études avec Dassault Systèmes : poser, explorer et mesurer une maquette CAO en réalité augmentée, dans le navigateur d’un smartphone.](https://lance-leau.github.io/media/pfee/exploded.mp4)
+
+[Video: Projet de fin d’études avec Dassault Systèmes : poser, explorer et mesurer une maquette CAO en réalité augmentée, dans le navigateur d’un smartphone.](https://lance-leau.github.io/media/pfee/measure.mp4)
+
+### Dassault Systèmes : CAO en réalité augmentée
+
+Stage de fin d’études à Munich. Inspecter des maquettes CAO en réalité augmentée, depuis le navigateur du téléphone.](https://lance-leau.github.io/projets/handheld-ar-cad/)
+
+[[Video: Stage R&D à l’Institut Langevin sur EyeFlow, la plateforme d’analyse quantitative du flux sanguin rétinien par holographie laser Doppler : recalage non rigide, analyse des flux, et une étape de calcul passée de 90 à 8 secondes.](https://lance-leau.github.io/media/cnrs/vessels-thumb.mp4)
+
+### CNRS : imagerie de la rétine par holographie Doppler
+
+Analyse du flux sanguin de la rétine. Une étape de calcul passée de 90 à 8 secondes.](https://lance-leau.github.io/projets/cnrs-scientific-imaging/)
+
+## Et aussi
+
+[![Plugin GStreamer de détection d’objets en mouvement, porté du CPU au GPU puis optimisé à partir de mesures Nsight : de 82,5 à 1 222 images par seconde.](https://lance-leau.github.io/media/gpgpu/die-900.jpg)
+
+### Détection de mouvement en CUDA
+
+Plugin GStreamer porté en CUDA et optimisé au profiler. De 82 à 1 222 images par seconde.](https://lance-leau.github.io/projets/cuda-motion-detection/)
+
+[[Video: Modeleur 3D sans maillage : objets en fonctions de distance signée, opérations booléennes et unions lissées, rendu par ray marching sur CPU en temps réel.](https://lance-leau.github.io/media/raymarch/anim-thumb.mp4)
+
+### Ray marching SDF sur CPU
+
+Modeleur 3D sans maillage, rendu sur CPU. De 7 à 58 images par seconde avec OpenMP.](https://lance-leau.github.io/projets/sdf-raymarcher/)
+
+[[Video: Scène OpenGL interactive : un feu de camp en temps réel fait de quatre systèmes de particules, qui éclaire dynamiquement la scène.](https://lance-leau.github.io/media/fire/fire-thumb.mp4)
+
+### Feu de camp en particules
+
+Quatre systèmes de particules et une lumière qui vacille, en OpenGL.](https://lance-leau.github.io/projets/campfire-particles/)
+
+[![Assemblage automatique de photos en panorama : SIFT, appariement et homographie RANSAC codés à la main, prototype Python porté en C++.](https://lance-leau.github.io/media/panorama/result-1251.jpg)
+
+### Assemblage de panoramas
+
+Appariement et RANSAC écrits à la main. La version C++ va 2,5 fois plus vite que le prototype Python.](https://lance-leau.github.io/projets/panorama-stitching/)
+
+---
+
+URL: https://lance-leau.github.io/projets/deferred-pbr-engine/
+
+# Moteur de rendu PBR différé
+
+Majeure IMAGE, EPITA, cours de moteurs 3D (OM3D), 2026
+
+[Video: Rotation à 360° du casque DamagedHelmet rendu en temps réel par le moteur, éclairé par une carte d’environnement HDR et deux lumières de contre-jour.](https://lance-leau.github.io/media/om3d/turntable.mp4)
+
+## Le problème
+
+Rendre des matériaux physiquement plausibles (métal, rugosité, lumière d’environnement HDR) en temps réel, et que le coût reste maîtrisé quand la scène contient des centaines de lumières dynamiques. Le projet part du framework pédagogique OM3D (fenêtre, chargement glTF, abstractions OpenGL).
+
+## Mes contributions
+
+- Pipeline de rendu différé : shadow map, Z-prepass, G-buffer, passe d’éclairage, tone mapping ACES.
+- Shading PBR Cook-Torrance (distribution GGX, masquage de Smith, Fresnel de Schlick) sur les matériaux glTF métal/rugosité.
+- Éclairage par l’environnement en *split-sum* : LUT de BRDF précalculée en compute shader (échantillonnage d’importance GGX).
+- Lumières ponctuelles en *light volumes* avec atténuation fenêtrée, ombres PCF, profilage GPU de chaque passe.
+
+## Résultats
+
+- **×3,3** différé vs forward à 1 024 lumières (69,6 ms contre 21,0 ms en 1080p)
+- **4,4 ms** par frame avec 128 lumières dynamiques (RTX 3060 Laptop)
+
+**Temps GPU par frame (ms), 1920×1080**
+
+| Lumières | Forward | Différé | Gain du différé |
+| --- | --- | --- | --- |
+| 8 | 1,32 | 1,73 | ×0,77 |
+| 32 | 2,35 | 1,92 | ×1,22 |
+| 128 | 6,83 | 4,35 | ×1,57 |
+| 512 | 25,40 | 10,88 | ×2,33 |
+| 1024 | 69,57 | 20,98 | ×3,32 |
+| 2048 | 162,08 | 61,22 | ×2,65 |
+
+RTX 3060 Laptop, moyenne de 300 frames, requêtes `GL_TIME_ELAPSED`. Le forward gagne avec peu de lumières (pas de G-buffer à écrire) ; le différé passe devant dès ~32 lumières.
+
+## Détails techniques
+
+### Les passes
+
+- **Shadow map** 2048², projection orthographique ajustée à la sphère englobante de la scène.
+
+- **Z-prepass**, puis test `GL_EQUAL` : chaque pixel n’est ombré qu’une fois.
+
+- **G-buffer** : albédo + rugosité, normale + métal ; culling par sphères englobantes.
+
+- **Soleil + environnement** en plein écran : position reconstruite depuis la profondeur (reversed-Z, plan lointain infini), ombre PCF 3×3.
+
+- **Lumières ponctuelles** : une sphère par lumière, faces avant cullées, test de profondeur inversé, blending additif.
+
+- **Tone mapping** ACES (approximation de Narkowicz).
+
+![Canal Image finale du G-buffer](https://lance-leau.github.io/media/om3d/gbuffer-final-750.jpg)
+
+_Image finale_
+
+![Canal Albédo du G-buffer](https://lance-leau.github.io/media/om3d/gbuffer-albedo-750.jpg)
+
+_Albédo_
+
+![Canal Normales du G-buffer](https://lance-leau.github.io/media/om3d/gbuffer-normal-750.jpg)
+
+_Normales_
+
+![Canal Rugosité du G-buffer](https://lance-leau.github.io/media/om3d/gbuffer-roughness-750.jpg)
+
+_Rugosité_
+
+![Canal Métal du G-buffer](https://lance-leau.github.io/media/om3d/gbuffer-metallic-750.jpg)
+
+_Métal_
+
+![Canal Émissif du G-buffer](https://lance-leau.github.io/media/om3d/gbuffer-emissive-750.jpg)
+
+_Émissif_
+
+### BRDF
+
+$$f = (1-F)(1-m)\frac{\rho}{\pi} + \frac{D\,G\,F}{4\,(\mathbf{n}\cdot\mathbf{l})(\mathbf{n}\cdot\mathbf{v})},\quad D_{\mathrm{GGX}} = \frac{\alpha^2}{\pi\left((\mathbf{n}\cdot\mathbf{h})^2(\alpha^2-1)+1\right)^2},\ \alpha=r^2$$
+
+![Grille de sphères : or, plastique rouge et blanc, rugosité croissante de gauche à droite](https://lance-leau.github.io/media/om3d/materials-2560.jpg)
+
+_Rugosité de 0,04 à 1, de gauche à droite._
+
+### Éclairage par l’environnement
+
+$$L_{\mathrm{spec}} \approx L_{\mathrm{pref}}(\mathbf{r}, r)\,\big(F_0\,A(\mathbf{n}\cdot\mathbf{v}, r) + B(\mathbf{n}\cdot\mathbf{v}, r)\big)$$
+
+_Split-sum (Karis, 2013) : A et B dans une LUT 512² calculée par compute shader (1 024 échantillons Hammersley par texel)._
+
+Limite : la chaîne de mips de l’environnement est filtrée en boîte, pas pré-filtrée en GGX.
+
+Crédits : DamagedHelmet (Khronos, CC BY 4.0, theblueturtle_) · HDRI « Pretoria Gardens » (Poly Haven, CC0).
+
+TechnologiesC++17, OpenGL 4.5, GLSL, glTF 2.0, Dear ImGui
+
+CodeCode privé
+
+Pour ce portfolio, un mode capture et l’émissif dans le G-buffer ont été ajoutés pour produire les images, ainsi qu’un chemin forward servant uniquement à la comparaison ci-dessus.
+
+[Projet suivantFourrure temps réel](https://lance-leau.github.io/projets/realtime-fur/)
+
+---
+
+URL: https://lance-leau.github.io/projets/realtime-fur/
+
+# Fourrure temps réel
+
+Projet personnel, cours OpenGL avancé (POGL), EPITA, 2026
+
+[Video: Le lapin de Stanford couvert de longs poils agouti qui volent au vent (128 coquilles, vent 70).](https://lance-leau.github.io/media/fur/longfur.mp4)
+
+[Video: Vidéo du projet (2 min) : pousse de la fourrure, coquilles, densité, pelages, fins, physique, vent, herbe.](https://lance-leau.github.io/media/fur/openglapin.mp4)
+
+_Poils longs (192 coquilles) : l’inertie vient entièrement de Verlet._
+
+### Nombre de coquilles
+
+![Fourrure avec 4 coquilles](https://lance-leau.github.io/media/fur/shells-4-1800.jpg)
+
+_4 coquilles_
+
+![Fourrure avec 16 coquilles](https://lance-leau.github.io/media/fur/shells-16-1800.jpg)
+
+_16 coquilles_
+
+![Fourrure avec 64 coquilles](https://lance-leau.github.io/media/fur/shells-64-1800.jpg)
+
+_64 coquilles_
+
+**Temps GPU par passe, 1920×1080 (ms)**
+
+| Coquilles | Coquilles | Physique | Fins |
+| --- | --- | --- | --- |
+| 16 | 2,42 | 0,12 | 0,27 |
+| 64 | 8,08 | 0,10 | 0,24 |
+| 128 | 21,68 | 0,10 | 0,25 |
+
+TechnologiesC++, OpenGL 4.5, GLSL, Compute shaders, Geometry shaders
+
+Code[github.com/lance-leau/fur-shell-texturing](https://github.com/lance-leau/fur-shell-texturing)
+
+Les gros plans et la boule de la section détails ont été capturés avec un mode capture ajouté pour le portfolio (couleurs différentes de la version d’origine).
+
+[Projet suivantDassault Systèmes : CAO en réalité augmentée](https://lance-leau.github.io/projets/handheld-ar-cad/)
+
+---
+
+URL: https://lance-leau.github.io/projets/handheld-ar-cad/
+
+# Dassault Systèmes : CAO en réalité augmentée
+
+Dassault Systèmes, Munich, stage de fin d’études (PFEE), février 2026 à janvier 2027, équipe internationale, en anglais
+
+[Video: Vue éclatée d’une voiture posée sur un parquet en réalité augmentée.](https://lance-leau.github.io/media/pfee/exploded.mp4)
+
+[Video: Mesure d’un modèle posé au sol avec une règle virtuelle en centimètres.](https://lance-leau.github.io/media/pfee/measure.mp4)
+
+[Video: La règle AR posée le long d’un vrai mètre ruban affiche 50,0 cm.](https://lance-leau.github.io/media/pfee/tape.mp4)
+
+## Le problème
+
+Une maquette CAO se manipule d’habitude à la souris, sur grand écran, avec un arbre de pièces. Le sujet : permettre de l’inspecter sur smartphone, dans la vraie pièce, au doigt (sélectionner, cacher, éclater, mesurer), sans application à installer et sans passer par l’arbre. Points d’avancement hebdomadaires avec Dassault Systèmes et tests utilisateurs réguliers.
+
+## Mes contributions
+
+- Application mobile de visualisation et de manipulation en temps réel de maquettes CAO complexes en réalité augmentée (WebXR, Three.js).
+- Sélection hiérarchique des pièces, interactions multi-touch et manipulation 3D en temps réel des assemblages.
+- Développement en équipe d’ingénieurs internationale, en anglais, avec Git.
+
+## Résultats
+
+- **1 pixel** relu par sélection, quelle que soit la taille du modèle (sans latence perceptible sur 245 600 triangles)
+- **50,0 cm** mesurés en AR pour 50 cm au mètre ruban
+
+- Sélection des pièces par *GPU picking* : chaque pièce rendue avec une couleur d’identifiant dans une cible hors écran limitée à 1×1 pixel, un seul pixel relu, aucun test rayon-triangle sur le CPU. Remplace le raycast de Three.js, dont la latence était perceptible sur un modèle de 245 600 triangles.
+- Ombres projetées sur le sol réel (plan proxy transparent composé sur le flux caméra), compatibles avec la vue éclatée et les pièces cachées.
+- Mise à l’échelle via le repère de la caméra plutôt que le maillage : aucune distorsion, modèle ancré.
+- Gestes repensés après tests utilisateurs : abandon du joystick et des deux modes au profit de gestes à deux doigts et d’un état qui suit la sélection.
+
+Liste ci-dessus : travail de l’équipe.
+
+## Détails techniques
+
+Stack : TypeScript strict, Three.js, WebXR (session `immersive-ar`, hit-test), Vite ; cible Chrome Android. Architecture en systèmes indépendants : reconnaisseur de gestes central avec précédence, picking, ombres, historique annuler/rétablir, tutoriel, overlay de performance.
+
+État de l’art des gestes de 6 applications AR (Quick Look, Adobe Aero, IKEA Place, ARCore, SketchUp AR, HoloLens 2) au démarrage du projet.
+
+[Video: La règle AR posée le long d’un vrai mètre ruban affiche 50,0 cm.](https://lance-leau.github.io/media/pfee/tape.mp4)
+
+_Mesure vérifiée au mètre ruban._
+
+TechnologiesTypeScript, Three.js, WebXR, WebGL 2
+
+CodeCode privé
+
+[Projet suivantCNRS : imagerie de la rétine par holographie Doppler](https://lance-leau.github.io/projets/cnrs-scientific-imaging/)
+
+---
+
+URL: https://lance-leau.github.io/projets/cnrs-scientific-imaging/
+
+# CNRS : imagerie de la rétine par holographie Doppler
+
+Institut Langevin (CNRS / ESPCI Paris), avec l’hôpital des Quinze-Vingts, stage R&D de cinq mois, de septembre 2025 à janvier 2026
+
+[Video: Carte des artères (rouge) et des veines (bleu) autour du nerf optique, avec la distribution des vitesses du sang qui pulse au rythme cardiaque.](https://lance-leau.github.io/media/cnrs/velocity.mp4)
+
+## Le problème
+
+L’holographie laser Doppler filme la rétine à très haute cadence et permet de mesurer le flux sanguin dans les vaisseaux, en clinique (hôpital des Quinze-Vingts). EyeFlow transforme ces données brutes en mesures quantitatives : vitesses, débit, pulsatilité des artères et des veines. Il fallait rendre ces analyses plus robustes et plus rapides, sur des vidéos de rétine qui bougent.
+
+## Mes contributions
+
+- Recalage d’images **non rigide** pour stabiliser les vidéos de rétine, développé puis intégré à la chaîne EyeFlow.
+- Analyse des flux : contributions aux analyses harmoniques et de Womersley, et à l’analyse des champs de déplacement ; outils d’analyse des données brutes du capteur (FFT, fichiers HDF5).
+- Profilage d’un goulot d’étranglement par hypothèses successives : une étape de calcul passe de **90 s à 8 s** (−91 %).
+- Coauteur de **deux communications** présentées à Optica Digital Holography, et d’une publication en cours sur la forme du pouls artériel rétinien.
+
+## Résultats
+
+- **90 s à 8 s** sur une étape de calcul d’EyeFlow (−91 %, profilage guidé par hypothèses)
+- **2** communications à Optica Digital Holography, en coauteur
+
+[Video: Doppler couleur, tête du nerf optique](https://lance-leau.github.io/media/cnrs/onh.mp4)
+
+_Doppler couleur, tête du nerf optique_
+
+[Video: Flux rétinien en holographie Doppler](https://lance-leau.github.io/media/cnrs/doppler.mp4)
+
+_Flux rétinien en holographie Doppler_
+
+[Video: Débit sanguin par segment](https://lance-leau.github.io/media/cnrs/bvr.mp4)
+
+_Débit sanguin par segment_
+
+TechnologiesMATLAB, Traitement d’image, FFT, HDF5
+
+CodeCode privé
+
+Visualisations : EyeFlow, Institut Langevin (eyeflow.org), utilisées avec autorisation.
+
+[Projet suivantDétection de mouvement en CUDA](https://lance-leau.github.io/projets/cuda-motion-detection/)
+
+---
+
+URL: https://lance-leau.github.io/projets/cuda-motion-detection/
+
+# Détection de mouvement en CUDA
+
+Cours GPGPU, majeure IMAGE, EPITA, juin 2026, équipe de 4
+
+[Video: Démo du plugin sur une vidéo d’autoroute : chaque véhicule en mouvement est recouvert d’un masque rouge, image par image.](https://lance-leau.github.io/media/gpgpu/demo.mp4)
+
+Images par seconde · 320×240 · GTX 1650
+
+82,5 CPU
+
+1 222 GPU
+
+×14,8
+
+## Le problème
+
+Détecter en temps réel les objets en mouvement sur fond statique dans un flux vidéo GStreamer. L’algorithme est imposé (fond par *reservoir sampling*, morphologie, seuillage par hystérésis) ; l’enjeu est de le porter sur GPU et de l’optimiser en s’appuyant sur des mesures.
+
+## Mes contributions
+
+- Profilage avec Nsight Systems et Nsight Compute : un kernel concentre 66,5 % du temps GPU et il est limité par la mémoire (3,4 % de débit de calcul contre 58 % de débit mémoire).
+- Identification des goulots d’étranglement qui ont orienté les optimisations de l’équipe (passage AoS vers SoA pour des accès coalescents, work per thread), et participation à celles-ci.
+- Rédaction du rapport d’analyse des performances.
+
+En équipe avec Thomas Scheepers (version CPU et portage GPU), Erwan Le Grand et Alex Dreau (optimisations).
+
+## Résultats
+
+![Répartition du temps GPU par kernel, version naïve : background_update 66,5 %, erode_disk 10,3 %, reconstruction 9,7 %, dilate_disk 9,6 %](https://lance-leau.github.io/media/gpgpu/donut-naive-900.jpg)
+
+_Version naïve : un kernel prend 66,5 % du temps GPU._
+
+![Répartition après passage en SoA : background_update 65,7 %, les autres kernels autour de 10,4 % chacun](https://lance-leau.github.io/media/gpgpu/donut-soa-900.jpg)
+
+_Après SoA : le kernel est 2,7 fois plus rapide, mais reste dominant._
+
+![Répartition après work per thread : background_update 61,8 %, erode 11,5 %, reconstruction 3,4 %, dilate 11,7 %, autres 11,6 %](https://lance-leau.github.io/media/gpgpu/donut-wpt-900.jpg)
+
+_Après work per thread : 61,8 %._
+
+**Images par seconde sur la vidéo de test (320×240, GTX 1650)**
+
+| Version | IPS | vs CPU |
+| --- | --- | --- |
+| CPU (référence) | 82,5 |  |
+| GPU naïf | 927,8 | ×11,2 |
+| + shared memory | 935,7 | ×11,3 |
+| + AoS → SoA | 1 194,2 | ×14,5 |
+| + work per thread | 1 222,0 | ×14,8 |
+
+Mesures de l’équipe (rapport du projet). Le passage AoS vers SoA est le gain principal : −62 % sur le kernel le plus coûteux (de 277,4 à 104,3 µs par image). À 640×480 le gain atteint ×18,5.
+
+## Détails techniques
+
+- **Fond** : *weighted reservoir sampling* par pixel (K = 4), score de différence fusionné dans le même kernel.
+
+- **Ouverture** morphologique (disque de rayon 3), puis **hystérésis** (15 / 30) par reconstruction itérative relancée tant qu’un drapeau `has_changed` est levé.
+
+- **Fermeture** (rayon 2, ajoutée au sujet) et masque rouge. Un thread par pixel, blocs 16×16.
+
+![Répartition du temps de transfert mémoire : Device vers Host 62,0 %, Host vers Device 35,9 %, memset 2,1 %](https://lance-leau.github.io/media/gpgpu/donut-transfers-900.jpg)
+
+_Transferts mémoire : 62 % du temps part en copies Device vers Host._
+
+AoS vers SoA : l’état du fond était une structure de 80 octets par pixel ; un warp qui lit un champ de 4 octets touchait 27 secteurs mémoire, contre 2,7 avec un tableau par champ. Les transferts restent fragmentés (17 468 copies pour 1 700 images) : piste suivante, mémoire épinglée et CUDA streams.
+
+TechnologiesCUDA, C++, GStreamer, Nsight Systems, Nsight Compute
+
+CodeCode privé
+
+Vignette : die d’un GPU Nvidia Turing (TU116), photo Fritzchens Fritz, CC0.
+
+[Projet suivantRay marching SDF sur CPU](https://lance-leau.github.io/projets/sdf-raymarcher/)
+
+---
+
+URL: https://lance-leau.github.io/projets/sdf-raymarcher/
+
+# Ray marching SDF sur CPU
+
+Introduction à la synthèse d’images, EPITA, en binôme avec Thomas Scheepers
+
+[Video: Une sphère glisse sur un cube sculpté et fond dans la matière par union lissée, pendant que la caméra tourne.](https://lance-leau.github.io/media/raymarch/anim.mp4)
+
+## Le problème
+
+Sculpter des formes 3D sans maillage : chaque objet est une fonction de distance signée (SDF), combinée aux autres par opérations booléennes ou union lissée, et la scène se modifie pendant le rendu. Le tout sur CPU, en temps réel, alors que le premier prototype tournait à 7 images par seconde.
+
+## Mes contributions
+
+- Ray marcher et outil de modélisation en C++17 réalisés en binôme : six primitives, CSG, union lissée cubique écrite à la main, textures triplanaires, aperçu en direct, import/export de scènes.
+- Optimisations : OpenMP sur la boucle de pixels, terminaison anticipée des rayons, anti-aliasing adaptatif (seuls les bords sont suréchantillonnés).
+
+## Résultats
+
+**Temps par image, 320×180, Intel Core i7-11800H**
+
+| Configuration | ms | IPS |
+| --- | --- | --- |
+| 1 thread, sans AA | 44,01 | 22,7 |
+| 16 threads, sans AA | 13,93 | 71,8 |
+| 16 threads, SSAA 3×3 complet (comparaison) | 90,89 | 11,0 |
+| 16 threads, AA adaptatif (livré) | 17,35 | 57,6 |
+
+L’AA adaptatif ne suréchantillonne que 2,2 % des pixels : +25 % de coût, contre +550 % pour un SSAA complet. Mesuré pour ce portfolio.
+
+![Rendu 320×180 agrandi sans anti-aliasing](https://lance-leau.github.io/media/raymarch/aa-off.png)
+
+![Même rendu avec AA adaptatif](https://lance-leau.github.io/media/raymarch/aa-on.png)
+
+Sans AA
+AA adaptatif
+
+_Résolution réelle (320×180), agrandie ×4._
+
+## Détails techniques
+
+$$h = \frac{\max(k - |d_1 - d_2|,\ 0)}{k},\qquad \operatorname{smin}_k(d_1,d_2) = \min(d_1,d_2) - \frac{h^3\,k}{6}$$
+
+_Union lissée cubique (continue jusqu’à la dérivée seconde) : la matière coule d’une forme à l’autre._
+
+Sphere tracing (64 pas max, contact à 0,02), normales par la technique du tétraèdre (4 évaluations de la SDF au lieu de 6), Blinn-Phong. Les ombres fonctionnaient mais doublaient le coût d’une image : désactivées en temps réel.
+
+TechnologiesC++17, OpenMP, GLFW, SDF
+
+Code[github.com/lance-leau/rayMarching](https://github.com/lance-leau/rayMarching)
+
+L’animation ci-dessus est rendue hors ligne en 1280×720 par le moteur du projet, via un petit harnais ajouté pour le portfolio (le temps réel tourne en 320×180).
+
+[Projet suivantFeu de camp en particules](https://lance-leau.github.io/projets/campfire-particles/)
+
+---
+
+URL: https://lance-leau.github.io/projets/campfire-particles/
+
+# Feu de camp en particules
+
+EPITA, en binôme avec Thomas Scheepers
+
+[Video: Feu de camp nocturne sous un trépied, flammes et étincelles, le sol éclairé en orange.](https://lance-leau.github.io/media/fire/fire.mp4)
+
+## Le problème
+
+Rendre un feu crédible en temps réel avec des particules : flammes, fumée, braises et étincelles, chacune avec son comportement, qui éclairent la scène qui les entoure.
+
+## Mes contributions
+
+- Quatre systèmes de particules (flammes, fumée, braises, étincelles) simulés sur CPU : position d’origine, vitesse, durée de vie, âge ; position et âge envoyés au GPU dans un VBO.
+- Ordre de rendu et blending : décor opaque d’abord, puis fumée en alpha et feu en additif sans écriture de profondeur.
+- Lumière ponctuelle qui vacille (somme de trois sinusoïdes), Blinn-Phong et atténuation en inverse du carré sur le bois et le sol.
+- Import .obj, skybox, sol, brouillard, caméra libre.
+
+## Résultats
+
+Scène fluide en temps réel avec les quatre systèmes actifs et l’éclairage dynamique. Pistes notées en fin de projet : pool de particules à taille fixe, textures sur les particules et sur les maillages.
+
+TechnologiesC++17, OpenGL 3.3, GLSL, GLFW
+
+CodeCode privé
+
+Pour la vidéo, un mode capture (caméra fixe, pas de temps fixe) a été ajouté et un sommet manquant du sol a été corrigé.
+
+[Projet suivantAssemblage de panoramas](https://lance-leau.github.io/projets/panorama-stitching/)
+
+---
+
+URL: https://lance-leau.github.io/projets/panorama-stitching/
+
+# Assemblage de panoramas
+
+EPITA, en binôme avec Thomas Scheepers
+
+![Panorama d’une rue en bord de mer assemblé à partir de plusieurs photos](https://lance-leau.github.io/media/panorama/result-1251.jpg)
+
+## Le problème
+
+Assembler automatiquement N photos qui se chevauchent en un seul panorama cohérent, sans intervention manuelle et sans que la déformation s’accumule d’une image à l’autre.
+
+## Mes contributions
+
+- Pipeline : détection SIFT, appariement codé à la main (ratio de Lowe
+- Image de référence centrale : les homographies partent du centre vers l’extérieur pour limiter la déformation.
+- Prototype Python (OpenCV) puis version C++, avec évaluation quantitative et 32 tests unitaires.
+
+## Résultats
+
+**Temps d’assemblage, Python (OpenCV) contre C++**
+
+| Cas | Python | C++ | Gain |
+| --- | --- | --- | --- |
+| Une paire d’images | 1,89 s | 1,37 s | ×1,4 |
+| 5 images | 5,42 s | 2,15 s | ×2,5 |
+
+Qualité : erreur de reprojection de 0,86 px sur les inliers RANSAC, SSIM de 0,898 dans les zones de recouvrement.
+
+TechnologiesC++, Python, OpenCV, RANSAC
+
+Code[github.com/lance-leau/panorama-stitching](https://github.com/lance-leau/panorama-stitching)
+
+[Projet suivantMoteur de rendu PBR différé](https://lance-leau.github.io/projets/deferred-pbr-engine/)

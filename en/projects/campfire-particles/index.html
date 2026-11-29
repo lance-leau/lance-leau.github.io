@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Particle campfire, Lancelot Doucet</title>
+<meta name="description" content="Interactive OpenGL scene: a real-time campfire made of four particle systems that dynamically lights the scene.">
+<meta name="author" content="Lancelot Doucet">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://lance-leau.github.io/en/projects/campfire-particles/">
+<link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/projects/campfire-particles/">
+<link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/projets/campfire-particles/">
+<link rel="alternate" hreflang="x-default" href="https://lance-leau.github.io/projets/campfire-particles/">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+<link rel="alternate" type="application/json" title="Projects data" href="/projects.json">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Particle campfire, Lancelot Doucet">
+<meta property="og:description" content="Interactive OpenGL scene: a real-time campfire made of four particle systems that dynamically lights the scene.">
+<meta property="og:url" content="https://lance-leau.github.io/en/projects/campfire-particles/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://lance-leau.github.io/media/fire/fire-thumb-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/katex/katex.min.css">
+<link rel="stylesheet" href="/css/main.css">
+<script type="module" src="/js/main.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","@id":"https://lance-leau.github.io/en/projects/campfire-particles/","name":"Particle campfire","headline":"Particle campfire","description":"Interactive OpenGL scene: a real-time campfire made of four particle systems that dynamically lights the scene.","url":"https://lance-leau.github.io/en/projects/campfire-particles/","inLanguage":"en-US","dateCreated":"2026","author":{"@id":"https://lance-leau.github.io/#person","@type":"Person","name":"Lancelot Doucet"},"keywords":"C++17, OpenGL 3.3, GLSL, GLFW","image":"https://lance-leau.github.io/media/fire/fire-thumb-poster.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Lancelot Doucet","item":"https://lance-leau.github.io/en/"},{"@type":"ListItem","position":2,"name":"Particle campfire","item":"https://lance-leau.github.io/en/projects/campfire-particles/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header wrap">
+  <a class="brand" href="/en/">Lancelot Doucet</a>
+  <nav class="links" aria-label="Links"><a href="https://github.com/lance-leau" rel="me">GitHub</a><a href="https://www.linkedin.com/in/lancelot-doucet" rel="me">LinkedIn</a><a href="mailto:lancelot.dou7@gmail.com">Email</a><a class="lang" href="/projets/campfire-particles/" hreflang="fr" lang="fr">Français</a></nav>
+</header>
+<main id="main">
+
+<article class="page">
+  <header class="wrap page__head">
+    <h1>Particle campfire</h1>
+    <p class="meta">EPITA, pair project with Thomas Scheepers</p>
+  </header>
+  <div class="page__hero"><div class="stage"><video class="" muted loop playsinline autoplay preload="auto"
+      poster="/media/fire/fire-poster.jpg" width="1280" height="720" aria-label="A night campfire under a tripod, flames and sparks, the floor lit in orange.">
+      <source src="/media/fire/fire.mp4" type="video/mp4">
+    </video>
+    <p class="sr-only">A night campfire under a tripod, flames and sparks, the floor lit in orange.</p></div></div>
+  <div class="wrap prose">
+    <section><h2>The problem</h2><p>Render a believable fire in real time with particles: flames, smoke, embers and sparks, each with its own behaviour, lighting the scene around them.</p></section>
+    <section><h2>My contributions</h2><ul><li>Four particle systems (flames, smoke, embers, sparks) simulated on the CPU: origin, velocity, lifetime, age; position and age streamed to the GPU in a VBO.</li><li>Draw order and blending: opaque scene first, then alpha-blended smoke and additive fire with depth writes off.</li><li>Flickering point light (sum of three sine waves), Blinn-Phong and inverse-square falloff on the wood and floor.</li><li>.obj import, skybox, floor, fog, free camera.</li></ul></section>
+    <section><h2>Results</h2><p>Smooth real-time scene with all four systems running and dynamic lighting. Next steps noted at the end of the project: fixed-size particle pool, textures on particles and meshes.</p></section>
+    
+    <section class="aside">
+      <p><span>Technologies</span>C++17, OpenGL 3.3, GLSL, GLFW</p>
+      <p><span>Code</span>Private code</p>
+      <p class="small">For the video, a capture mode (fixed camera, fixed time step) was added and a missing floor vertex was fixed.</p>
+    </section>
+    <a class="next" href="/en/projects/panorama-stitching/"><span>Next project</span>Panorama stitching</a>
+  </div>
+</article>
+</main>
+<footer class="site-footer wrap">
+  <p>Lancelot Doucet, 2026</p>
+  <p><a href="mailto:lancelot.dou7@gmail.com">lancelot.dou7@gmail.com</a></p>
+</footer>
+</body>
+</html>

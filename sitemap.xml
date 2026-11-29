@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://lance-leau.github.io/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/"/>
+  </url>
+  <url>
+    <loc>https://lance-leau.github.io/projets/deferred-pbr-engine/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/projets/deferred-pbr-engine/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/projects/deferred-pbr-engine/"/>
+  </url>
+  <url>
+    <loc>https://lance-leau.github.io/projets/realtime-fur/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/projets/realtime-fur/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/projects/realtime-fur/"/>
+  </url>
+  <url>
+    <loc>https://lance-leau.github.io/projets/handheld-ar-cad/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/projets/handheld-ar-cad/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/projects/handheld-ar-cad/"/>
+  </url>
+  <url>
+    <loc>https://lance-leau.github.io/projets/cnrs-scientific-imaging/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/projets/cnrs-scientific-imaging/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/projects/cnrs-scientific-imaging/"/>
+  </url>
+  <url>
+    <loc>https://lance-leau.github.io/projets/cuda-motion-detection/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/projets/cuda-motion-detection/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/projects/cuda-motion-detection/"/>
+  </url>
+  <url>
+    <loc>https://lance-leau.github.io/projets/sdf-raymarcher/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/projets/sdf-raymarcher/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/projects/sdf-raymarcher/"/>
+  </url>
+  <url>
+    <loc>https://lance-leau.github.io/projets/campfire-particles/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/projets/campfire-particles/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/projects/campfire-particles/"/>
+  </url>
+  <url>
+    <loc>https://lance-leau.github.io/projets/panorama-stitching/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/projets/panorama-stitching/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/projects/panorama-stitching/"/>
+  </url>
+  <url>
+    <loc>https://lance-leau.github.io/en/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/"/>
+  </url>
+  <url>
+    <loc>https://lance-leau.github.io/en/projects/deferred-pbr-engine/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/projects/deferred-pbr-engine/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/projets/deferred-pbr-engine/"/>
+  </url>
+  <url>
+    <loc>https://lance-leau.github.io/en/projects/realtime-fur/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/projects/realtime-fur/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/projets/realtime-fur/"/>
+  </url>
+  <url>
+    <loc>https://lance-leau.github.io/en/projects/handheld-ar-cad/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/projects/handheld-ar-cad/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/projets/handheld-ar-cad/"/>
+  </url>
+  <url>
+    <loc>https://lance-leau.github.io/en/projects/cnrs-scientific-imaging/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/projects/cnrs-scientific-imaging/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/projets/cnrs-scientific-imaging/"/>
+  </url>
+  <url>
+    <loc>https://lance-leau.github.io/en/projects/cuda-motion-detection/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/projects/cuda-motion-detection/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/projets/cuda-motion-detection/"/>
+  </url>
+  <url>
+    <loc>https://lance-leau.github.io/en/projects/sdf-raymarcher/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/projects/sdf-raymarcher/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/projets/sdf-raymarcher/"/>
+  </url>
+  <url>
+    <loc>https://lance-leau.github.io/en/projects/campfire-particles/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/projects/campfire-particles/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/projets/campfire-particles/"/>
+  </url>
+  <url>
+    <loc>https://lance-leau.github.io/en/projects/panorama-stitching/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://lance-leau.github.io/en/projects/panorama-stitching/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lance-leau.github.io/projets/panorama-stitching/"/>
+  </url>
+</urlset>

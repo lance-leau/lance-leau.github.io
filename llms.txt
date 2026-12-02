@@ -19,7 +19,7 @@ Bilingual site: French at https://lance-leau.github.io/ (default), English at ht
 
 ## Contact
 - GitHub: https://github.com/lance-leau
-- LinkedIn: https://www.linkedin.com/in/lancelot-doucet
+- LinkedIn: https://www.linkedin.com/in/lancelot-doucet-375460235
 - Email: lancelot.dou7@gmail.com
 - CV: https://lance-leau.github.io/cv-lancelot-doucet.pdf
 
